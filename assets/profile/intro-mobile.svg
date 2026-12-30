@@ -7,23 +7,21 @@
   .line1, .line2, .line3, .line4 {opacity: 0}
   @media (prefers-reduced-motion: no-preference) {
   @keyframes cycle {0%,19.97% {opacity: 1} 20%,100% {opacity: 0}}
-    .line0 { animation: cycle 23s linear -1.6s infinite; opacity: 0 }
-  .type0 { animation: type0 23s steps(37,end) -1.6s infinite }
-  @keyframes type0 { 0%, 19.8%, 100% {transform: translateX(-423.75px)} 6%, 17% {transform: translateX(0)} }
+  .line0 { animation: cycle 23s linear -1.6s infinite; opacity: 0 }
+  .type0 { animation: type0 23s steps(23,end) -1.6s infinite }
+  @keyframes type0 { 0%, 19.8%, 100% {transform: translateX(-302.69px)} 6%, 17% {transform: translateX(0)} }
   .line1 { animation: cycle 23s linear 3.0s infinite; opacity: 0 }
   .type1 { animation: type1 23s steps(29,end) 3.0s infinite }
-  @keyframes type1 { 0%, 19.8%, 100% {transform: translateX(-333.21px)} 6%, 17% {transform: translateX(0)} }
+  @keyframes type1 { 0%, 19.8%, 100% {transform: translateX(-380.35px)} 6%, 17% {transform: translateX(0)} }
   .line2 { animation: cycle 23s linear 7.6s infinite; opacity: 0 }
   .type2 { animation: type2 23s steps(25,end) 7.6s infinite }
-  @keyframes type2 { 0%, 19.8%, 100% {transform: translateX(-287.94px)} 6%, 17% {transform: translateX(0)} }
+  @keyframes type2 { 0%, 19.8%, 100% {transform: translateX(-328.57px)} 6%, 17% {transform: translateX(0)} }
   .line3 { animation: cycle 23s linear 12.2s infinite; opacity: 0 }
   .type3 { animation: type3 23s steps(31,end) 12.2s infinite }
-  @keyframes type3 { 0%, 19.8%, 100% {transform: translateX(-355.85px)} 6%, 17% {transform: translateX(0)} }
+  @keyframes type3 { 0%, 19.8%, 100% {transform: translateX(-406.23px)} 6%, 17% {transform: translateX(0)} }
   .line4 { animation: cycle 23s linear 16.8s infinite; opacity: 0 }
   .type4 { animation: type4 23s steps(32,end) 16.8s infinite }
-  @keyframes type4 { 0%, 19.8%, 100% {transform: translateX(-367.16px)} 6%, 17% {transform: translateX(0)} }
-  .intro {animation: appear .25s ease-out}
-  @keyframes appear {from {opacity:.15} to {opacity:1}}
+  @keyframes type4 { 0%, 19.8%, 100% {transform: translateX(-419.18px)} 6%, 17% {transform: translateX(0)} }
   }
   @media (prefers-reduced-motion: reduce) {.caret {display:none} }
 </style>
@@ -38,11 +36,11 @@
   <mask id="fade"><rect width="100%" height="100%" fill="url(#mask)"/></mask>
 </defs>
 <defs>
-  <clipPath id="line0"><rect class="type0" x="58.63" y="132.2" width="422.75" height="30.8"/></clipPath>
-  <clipPath id="line1"><rect class="type1" x="103.9" y="132.2" width="332.21" height="30.8"/></clipPath>
-  <clipPath id="line2"><rect class="type2" x="126.53" y="132.2" width="286.94" height="30.8"/></clipPath>
-  <clipPath id="line3"><rect class="type3" x="92.57" y="132.2" width="354.85" height="30.8"/></clipPath>
-  <clipPath id="line4"><rect class="type4" x="86.92" y="132.2" width="366.16" height="30.8"/></clipPath>
+  <clipPath id="line0"><rect class="type0" x="119.16" y="129.5" width="301.69" height="33.5"/></clipPath>
+  <clipPath id="line1"><rect class="type1" x="80.32" y="129.5" width="379.35" height="33.5"/></clipPath>
+  <clipPath id="line2"><rect class="type2" x="106.22" y="129.5" width="327.57" height="33.5"/></clipPath>
+  <clipPath id="line3"><rect class="type3" x="67.38" y="129.5" width="405.23" height="33.5"/></clipPath>
+  <clipPath id="line4"><rect class="type4" x="60.91" y="129.5" width="418.18" height="33.5"/></clipPath>
 </defs>
 <rect width="100%" height="100%" fill="url(#base)"/>
 <rect width="100%" height="100%" fill="url(#halo)"/>
@@ -86,29 +84,29 @@
   </g>
 </g>
 <g text-anchor="middle">
-  <text x="270" y="72" font-size="55" font-weight="700" letter-spacing="-2.2" fill="#f9fbff">Anurag Kumar</text>
+  <text x="270" y="72" font-size="55" font-weight="700" word-spacing="4" letter-spacing="-1.9" fill="#f9fbff">Anurag Kumar</text>
   <text x="270" y="108" font-size="22" font-weight="500" letter-spacing="-.25" fill="#d3e3fc">Software Engineer at Hexmon Technology</text>
 </g>
-<g class="intro" fill="#72c1ff" font-size="18.8">
+<g class="intro" fill="#72c1ff" font-size="21.5">
   <g class="line0">
-   <text x="60.63" y="155" textLength="418.75" lengthAdjust="spacingAndGlyphs" clip-path="url(#line0)">Building private cloud infrastructure</text>
-   <rect class="type0 caret" x="482.38" y="139.58" width="2.5" height="18.8" rx=".8"/>
+   <text x="121.16" y="155" textLength="297.69" lengthAdjust="spacingAndGlyphs" clip-path="url(#line0)">Building private clouds</text>
+   <rect class="type0 caret" x="421.85" y="137.37" width="2.5" height="21.5" rx=".8"/>
   </g>
   <g class="line1">
-   <text x="105.9" y="155" textLength="328.21" lengthAdjust="spacingAndGlyphs" clip-path="url(#line1)">Designing distributed systems</text>
-   <rect class="type1 caret" x="437.11" y="139.58" width="2.5" height="18.8" rx=".8"/>
+   <text x="82.32" y="155" textLength="375.35" lengthAdjust="spacingAndGlyphs" clip-path="url(#line1)">Designing distributed systems</text>
+   <rect class="type1 caret" x="460.67" y="137.37" width="2.5" height="21.5" rx=".8"/>
   </g>
   <g class="line2">
-   <text x="128.53" y="155" textLength="282.94" lengthAdjust="spacingAndGlyphs" clip-path="url(#line2)">Securing private networks</text>
-   <rect class="type2 caret" x="414.47" y="139.58" width="2.5" height="18.8" rx=".8"/>
+   <text x="108.22" y="155" textLength="323.57" lengthAdjust="spacingAndGlyphs" clip-path="url(#line2)">Securing private networks</text>
+   <rect class="type2 caret" x="434.79" y="137.37" width="2.5" height="21.5" rx=".8"/>
   </g>
   <g class="line3">
-   <text x="94.57" y="155" textLength="350.85" lengthAdjust="spacingAndGlyphs" clip-path="url(#line3)">Testing post-quantum signatures</text>
-   <rect class="type3 caret" x="448.42" y="139.58" width="2.5" height="18.8" rx=".8"/>
+   <text x="69.38" y="155" textLength="401.23" lengthAdjust="spacingAndGlyphs" clip-path="url(#line3)">Testing post-quantum signatures</text>
+   <rect class="type3 caret" x="473.61" y="137.37" width="2.5" height="21.5" rx=".8"/>
   </g>
   <g class="line4">
-   <text x="88.92" y="155" textLength="362.16" lengthAdjust="spacingAndGlyphs" clip-path="url(#line4)">Building tools for coding agents</text>
-   <rect class="type4 caret" x="454.08" y="139.58" width="2.5" height="18.8" rx=".8"/>
+   <text x="62.91" y="155" textLength="414.18" lengthAdjust="spacingAndGlyphs" clip-path="url(#line4)">Building tools for coding agents</text>
+   <rect class="type4 caret" x="480.09" y="137.37" width="2.5" height="21.5" rx=".8"/>
   </g>
 </g>
 </svg>

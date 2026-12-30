@@ -7,7 +7,7 @@
   .line1, .line2, .line3, .line4 {opacity: 0}
   @media (prefers-reduced-motion: no-preference) {
   @keyframes cycle {0%,19.97% {opacity: 1} 20%,100% {opacity: 0}}
-    .line0 { animation: cycle 23s linear -1.6s infinite; opacity: 0 }
+  .line0 { animation: cycle 23s linear -1.6s infinite; opacity: 0 }
   .type0 { animation: type0 23s steps(37,end) -1.6s infinite }
   @keyframes type0 { 0%, 19.8%, 100% {transform: translateX(-517.3px)} 6%, 17% {transform: translateX(0)} }
   .line1 { animation: cycle 23s linear 3.0s infinite; opacity: 0 }
@@ -22,8 +22,6 @@
   .line4 { animation: cycle 23s linear 16.8s infinite; opacity: 0 }
   .type4 { animation: type4 23s steps(32,end) 16.8s infinite }
   @keyframes type4 { 0%, 19.8%, 100% {transform: translateX(-448.07px)} 6%, 17% {transform: translateX(0)} }
-  .intro {animation: appear .25s ease-out}
-  @keyframes appear {from {opacity:.15} to {opacity:1}}
   }
   @media (prefers-reduced-motion: reduce) {.caret {display:none} }
 </style>
@@ -86,7 +84,7 @@
   </g>
 </g>
 <g text-anchor="middle">
-  <text x="500" y="95" font-size="70" font-weight="700" letter-spacing="-2.9" fill="#f9fbff">Anurag Kumar</text>
+  <text x="500" y="95" font-size="70" font-weight="700" word-spacing="4" letter-spacing="-2.2" fill="#f9fbff">Anurag Kumar</text>
   <text x="500" y="131" font-size="24" font-weight="500" letter-spacing="-.25" fill="#d3e3fc">Software Engineer at Hexmon Technology</text>
 </g>
 <g class="intro" fill="#72c1ff" font-size="23">

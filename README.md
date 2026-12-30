@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 740px)" srcset="assets/profile/intro-mobile.svg">
-    <img src="assets/profile/intro.svg" width="100%" alt="Anurag Kumar, Software Engineer at Hexmon Technology">
+    <source media="(max-width: 740px)" srcset="assets/profile/wave-mobile.svg">
+    <img src="assets/profile/wave.svg" width="100%" alt="Anurag Kumar, Software Engineer at Hexmon Technology">
   </picture>
 </p>
 

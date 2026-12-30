@@ -1,16 +1,27 @@
-<p>
-<picture>
-  <source media="(max-width: 740px) and (prefers-color-scheme: dark)" srcset="assets/anurag-dark-mobile.png">
-  <source media="(max-width: 740px)" srcset="assets/anurag-kumar-mobile.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/anurag-dark.png">
-  <img width="100%" src="assets/anurag-kumar.png" alt="Anurag Kumar, Software Engineer in Hyderabad, India">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(max-width: 740px)" srcset="assets/profile/intro-mobile.svg">
+    <img src="assets/profile/intro.svg" width="100%" alt="Anurag Kumar, Software Engineer at Hexmon Technology">
+  </picture>
 </p>
 
-I build **private cloud infrastructure and distributed systems** at **Hexmon Technology**. On an air-gapped network, an installer can’t fetch a missing dependency. I help package everything a site needs, verify signatures and start services in the right order.
+<p align="center">
+  <a href="https://www.linkedin.com/in/anuragkmr45/"><strong>LinkedIn</strong></a>
+  &nbsp; · &nbsp;
+  <a href="mailto:anurag45kmr@gmail.com"><strong>Email me</strong></a>
+  &nbsp; · &nbsp;
+  <a href="./engineering-notes.md"><strong>Engineering notes</strong></a>
+</p>
 
-I started with React Native apps at **UDBHA** and later built marketplace and dealer features at **CARS24**. Today I write services in Go and TypeScript and work with PostgreSQL, Linux, Kubernetes and Ceph.
+I build **private cloud infrastructure and distributed systems** for teams that run software on their own networks. At Hexmon, I help package software for air-gapped sites and test **post-quantum signatures** for VPN access.
 
-I work on per-application VPN access and test **post-quantum signatures** on access grants. I also build tools that help coding agents trace a bug from a failing test back to the rule that caused it.
+I started with mobile apps at **UDBHA**, then worked on the marketplace and dealer app at **CARS24**. I also build tools that help coding agents trace bugs across a codebase and verify fixes.
 
-**[Engineering notes](./engineering-notes.md)**  ·  [LinkedIn](https://www.linkedin.com/in/anuragkmr45/)  ·  [Email me](mailto:anurag45kmr@gmail.com)
+<h3 align="center">Tech stack</h3>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 740px)" srcset="assets/profile/stack-mobile.svg">
+    <img src="assets/profile/stack.svg" width="100%" alt="Go, TypeScript, Python, Node.js, React, PostgreSQL, Linux, Docker, Kubernetes, Ceph, Redis, Argo CD, Envoy, WebRTC, Git, Prometheus, Grafana and OpenTelemetry">
+  </picture>
+</p>

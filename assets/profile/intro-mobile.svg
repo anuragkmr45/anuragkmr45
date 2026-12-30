@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="242" viewBox="0 0 540 242" role="img" aria-labelledby="title desc">
+<title id="title">Anurag Kumar · Software Engineer at Hexmon Technology</title>
+<desc id="desc">Private cloud, distributed systems, network security, post-quantum signatures and tools for coding agents.</desc>
+<style>
+  text {font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+  .intro text {font-family: 'SFMono-Regular',Consolas,'Liberation Mono',monospace; font-weight: 500}
+  .line1, .line2, .line3, .line4 {opacity: 0}
+  @media (prefers-reduced-motion: no-preference) {
+  @keyframes cycle {0%,19.97% {opacity: 1} 20%,100% {opacity: 0}}
+    .line0 { animation: cycle 23s linear -1.6s infinite; opacity: 0 }
+  .type0 { animation: type0 23s steps(37,end) -1.6s infinite }
+  @keyframes type0 { 0%, 19.8%, 100% {transform: translateX(-423.75px)} 6%, 17% {transform: translateX(0)} }
+  .line1 { animation: cycle 23s linear 3.0s infinite; opacity: 0 }
+  .type1 { animation: type1 23s steps(29,end) 3.0s infinite }
+  @keyframes type1 { 0%, 19.8%, 100% {transform: translateX(-333.21px)} 6%, 17% {transform: translateX(0)} }
+  .line2 { animation: cycle 23s linear 7.6s infinite; opacity: 0 }
+  .type2 { animation: type2 23s steps(25,end) 7.6s infinite }
+  @keyframes type2 { 0%, 19.8%, 100% {transform: translateX(-287.94px)} 6%, 17% {transform: translateX(0)} }
+  .line3 { animation: cycle 23s linear 12.2s infinite; opacity: 0 }
+  .type3 { animation: type3 23s steps(31,end) 12.2s infinite }
+  @keyframes type3 { 0%, 19.8%, 100% {transform: translateX(-355.85px)} 6%, 17% {transform: translateX(0)} }
+  .line4 { animation: cycle 23s linear 16.8s infinite; opacity: 0 }
+  .type4 { animation: type4 23s steps(32,end) 16.8s infinite }
+  @keyframes type4 { 0%, 19.8%, 100% {transform: translateX(-367.16px)} 6%, 17% {transform: translateX(0)} }
+  .intro {animation: appear .25s ease-out}
+  @keyframes appear {from {opacity:.15} to {opacity:1}}
+  }
+  @media (prefers-reduced-motion: reduce) {.caret {display:none} }
+</style>
+<defs>
+  <linearGradient id="base" x2="1" y2=".45"><stop stop-color="#0d1117"/><stop offset=".48" stop-color="#0d1829"/><stop offset="1" stop-color="#10284c"/></linearGradient>
+  <radialGradient id="halo" cx="95%" cy="94%" r="85%"><stop stop-color="#0051ca" stop-opacity=".65"/><stop offset="1" stop-color="#103164" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge"><stop stop-color="#2062cf"/><stop offset=".27" stop-color="#418efa"/><stop offset=".63" stop-color="#1887ff"/><stop offset="1" stop-color="#71daff"/></linearGradient>
+  <linearGradient id="water" x2=".85" y2=".3"><stop stop-color="#0a213e"/><stop offset=".55" stop-color="#0d3d85"/><stop offset="1" stop-color="#1d73ef"/></linearGradient>
+  <linearGradient id="shade" x2=".93" y2=".2"><stop stop-color="#1965d6"/><stop offset=".56" stop-color="#10274d"/><stop offset="1" stop-color="#061d43"/></linearGradient>
+  <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="#68a7f6" opacity=".36"/></pattern>
+  <linearGradient id="mask"><stop stop-color="#fff"/><stop offset=".34"/><stop offset=".69"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <mask id="fade"><rect width="100%" height="100%" fill="url(#mask)"/></mask>
+</defs>
+<defs>
+  <clipPath id="line0"><rect class="type0" x="58.63" y="132.2" width="422.75" height="30.8"/></clipPath>
+  <clipPath id="line1"><rect class="type1" x="103.9" y="132.2" width="332.21" height="30.8"/></clipPath>
+  <clipPath id="line2"><rect class="type2" x="126.53" y="132.2" width="286.94" height="30.8"/></clipPath>
+  <clipPath id="line3"><rect class="type3" x="92.57" y="132.2" width="354.85" height="30.8"/></clipPath>
+  <clipPath id="line4"><rect class="type4" x="86.92" y="132.2" width="366.16" height="30.8"/></clipPath>
+</defs>
+<rect width="100%" height="100%" fill="url(#base)"/>
+<rect width="100%" height="100%" fill="url(#halo)"/>
+<rect width="100%" height="100%" mask="url(#fade)" fill="url(#dots)"/>
+<g transform="translate(0 99) scale(0.54 0.5335820895522388)">
+  <path d="M-15 139C156 302 409 325 682 224S932 95 1020 121L1020 321H-15Z" fill="url(#water)" opacity=".46"/>
+  <path d="M-15 159C176 91 247 281 534 251S813 281 1011 111L1011 341H-15Z" fill="url(#shade)" opacity=".62"/>
+  <g fill="none" stroke="url(#edge)">
+   <path d="M-10 112 C115 248 184 252 483 240 S755 243 1010 71" opacity="0.88" stroke-width="1.8"/>
+   <path d="M-10 114.5 C115 242.4 188.6 249.2 483 241.7 S756.9 240.2 1010 75.5" opacity="0.45" stroke-width="1.05"/>
+   <path d="M-10 116.9 C115 236.7 193.2 246.5 483 243.4 S758.8 237.4 1010 80.1" opacity="0.44" stroke-width="1.05"/>
+   <path d="M-10 119.4 C115 231.1 197.8 243.7 483 245 S760.7 234.6 1010 84.6" opacity="0.43" stroke-width="1.05"/>
+   <path d="M-10 121.8 C115 225.4 202.5 240.9 483 246.7 S762.6 231.8 1010 89.2" opacity="0.42" stroke-width="1.05"/>
+   <path d="M-10 124.3 C115 219.8 207.1 238.1 483 248.4 S764.5 229 1010 93.7" opacity="0.41" stroke-width="1.05"/>
+   <path d="M-10 126.7 C115 214.1 211.7 235.4 483 250.1 S766.4 226.2 1010 98.3" opacity="0.39" stroke-width="1.05"/>
+   <path d="M-10 129.2 C115 208.5 216.3 232.6 483 251.7 S768.3 223.4 1010 102.8" opacity="0.38" stroke-width="1.05"/>
+   <path d="M-10 131.6 C115 202.8 220.9 229.8 483 253.4 S770.2 220.5 1010 107.4" opacity="0.37" stroke-width="1.05"/>
+   <path d="M-10 134.1 C115 197.2 225.5 227 483 255.1 S772.1 217.7 1010 111.9" opacity="0.36" stroke-width="1.05"/>
+   <path d="M-10 136.5 C115 191.5 230.1 224.3 483 256.8 S774 214.9 1010 116.5" opacity="0.35" stroke-width="1.05"/>
+   <path d="M-10 139 C115 185.9 234.7 221.5 483 258.5 S775.9 212.1 1010 121" opacity="0.34" stroke-width="1.05"/>
+   <path d="M-10 141.4 C115 180.3 239.4 218.7 483 260.1 S777.8 209.3 1010 125.6" opacity="0.33" stroke-width="1.05"/>
+   <path d="M-10 143.9 C115 174.6 244 215.9 483 261.8 S779.7 206.5 1010 130.1" opacity="0.32" stroke-width="1.05"/>
+   <path d="M-10 146.3 C115 169 248.6 213.2 483 263.5 S781.6 203.7 1010 134.7" opacity="0.31" stroke-width="1.05"/>
+   <path d="M-10 148.8 C115 163.3 253.2 210.4 483 265.2 S783.5 200.9 1010 139.2" opacity="0.30" stroke-width="1.05"/>
+   <path d="M-10 151.2 C115 157.7 257.8 207.6 483 266.8 S785.5 198.1 1010 143.8" opacity="0.28" stroke-width="1.05"/>
+   <path d="M-10 153.7 C115 152 262.4 204.8 483 268.5 S787.4 195.3 1010 148.3" opacity="0.27" stroke-width="1.05"/>
+   <path d="M-10 156.1 C115 146.4 267 202.1 483 270.2 S789.3 192.5 1010 152.9" opacity="0.26" stroke-width="1.05"/>
+   <path d="M-10 158.6 C115 140.7 271.6 199.3 483 271.9 S791.2 189.7 1010 157.4" opacity="0.25" stroke-width="1.05"/>
+   <path d="M-10 161 C115 135.1 276.3 196.5 483 273.5 S793.1 186.9 1010 162" opacity="0.24" stroke-width="1.05"/>
+   <path d="M-10 163.5 C115 129.5 280.9 193.7 483 275.2 S795 184.1 1010 166.5" opacity="0.23" stroke-width="1.05"/>
+   <path d="M-10 165.9 C115 123.8 285.5 191 483 276.9 S796.9 181.3 1010 171.1" opacity="0.22" stroke-width="1.05"/>
+   <path d="M-10 168.4 C115 118.2 290.1 188.2 483 278.6 S798.8 178.5 1010 175.6" opacity="0.21" stroke-width="1.05"/>
+   <path d="M-10 170.8 C115 112.5 294.7 185.4 483 280.3 S800.7 175.6 1010 180.2" opacity="0.20" stroke-width="1.05"/>
+   <path d="M-10 173.3 C115 106.9 299.3 182.6 483 281.9 S802.6 172.8 1010 184.7" opacity="0.19" stroke-width="1.05"/>
+   <path d="M-10 175.7 C115 101.2 303.9 179.9 483 283.6 S804.5 170 1010 189.3" opacity="0.17" stroke-width="1.05"/>
+   <path d="M-10 178.2 C115 95.6 308.5 177.1 483 285.3 S806.4 167.2 1010 193.8" opacity="0.16" stroke-width="1.05"/>
+   <path d="M-10 180.6 C115 89.9 313.2 174.3 483 287 S808.3 164.4 1010 198.4" opacity="0.15" stroke-width="1.05"/>
+   <path d="M-10 183.1 C115 84.3 317.8 171.5 483 288.6 S810.2 161.6 1010 202.9" opacity="0.14" stroke-width="1.05"/>
+   <path d="M-10 185.5 C115 78.6 322.4 168.8 483 290.3 S812.1 158.8 1010 207.5" opacity="0.13" stroke-width="1.05"/>
+   <path d="M-10 188 C115 73 327 166 483 292 S814 156 1010 212" opacity="0.12" stroke-width="1.05"/>
+  </g>
+</g>
+<g text-anchor="middle">
+  <text x="270" y="72" font-size="55" font-weight="700" letter-spacing="-2.2" fill="#f9fbff">Anurag Kumar</text>
+  <text x="270" y="108" font-size="22" font-weight="500" letter-spacing="-.25" fill="#d3e3fc">Software Engineer at Hexmon Technology</text>
+</g>
+<g class="intro" fill="#72c1ff" font-size="18.8">
+  <g class="line0">
+   <text x="60.63" y="155" textLength="418.75" lengthAdjust="spacingAndGlyphs" clip-path="url(#line0)">Building private cloud infrastructure</text>
+   <rect class="type0 caret" x="482.38" y="139.58" width="2.5" height="18.8" rx=".8"/>
+  </g>
+  <g class="line1">
+   <text x="105.9" y="155" textLength="328.21" lengthAdjust="spacingAndGlyphs" clip-path="url(#line1)">Designing distributed systems</text>
+   <rect class="type1 caret" x="437.11" y="139.58" width="2.5" height="18.8" rx=".8"/>
+  </g>
+  <g class="line2">
+   <text x="128.53" y="155" textLength="282.94" lengthAdjust="spacingAndGlyphs" clip-path="url(#line2)">Securing private networks</text>
+   <rect class="type2 caret" x="414.47" y="139.58" width="2.5" height="18.8" rx=".8"/>
+  </g>
+  <g class="line3">
+   <text x="94.57" y="155" textLength="350.85" lengthAdjust="spacingAndGlyphs" clip-path="url(#line3)">Testing post-quantum signatures</text>
+   <rect class="type3 caret" x="448.42" y="139.58" width="2.5" height="18.8" rx=".8"/>
+  </g>
+  <g class="line4">
+   <text x="88.92" y="155" textLength="362.16" lengthAdjust="spacingAndGlyphs" clip-path="url(#line4)">Building tools for coding agents</text>
+   <rect class="type4 caret" x="454.08" y="139.58" width="2.5" height="18.8" rx=".8"/>
+  </g>
+</g>
+</svg>

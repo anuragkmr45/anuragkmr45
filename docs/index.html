@@ -3,14 +3,56 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anurag Kumar | Software Engineer in Distributed Systems</title>
+    <title>Anurag Kumar | Interactive Distributed Systems Demos</title>
     <meta
       name="description"
       content="Anurag Kumar, software engineer in Hyderabad. Try live video failover, Zero Trust VPN and post-quantum signature demos. Explore private cloud design and benchmarks."
     />
     <link rel="canonical" href="https://anuragkmr45.github.io/anuragkmr45/" />
     <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#100d0a" />
+    <script>
+      // Set the palette before the first paint, including on a saved override.
+      (() => {
+        const root = document.documentElement
+        const system = matchMedia('(prefers-color-scheme: dark)')
+        const key = 'systems-theme'
+        let saved
+        try {
+          saved = localStorage.getItem(key)
+        } catch {
+          // The site can follow the system even when storage is disabled.
+        }
+        const preference = (value) => ['light', 'dark'].includes(value) ? value : 'system'
+        function apply(value) {
+          const mode = preference(value)
+          const shade = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode
+          const picker = document.getElementById('theme')
+          if (picker) picker.value = mode
+          root.dataset.mode = mode
+          root.dataset.scheme = shade
+          document.querySelector('meta[name="theme-color"]').content = shade === 'dark' ? '#100d0a' : '#fffbf5'
+        }
+        apply(saved)
+        const refresh = () => apply(root.dataset.mode)
+        system.addEventListener('change', refresh)
+        document.addEventListener('DOMContentLoaded', refresh, { once: true })
+        addEventListener('pageshow', refresh)
+        addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) apply(event.newValue)
+        })
+        document.addEventListener('change', (event) => {
+          if (event.target.id !== 'theme') return
+          apply(event.target.value)
+          try {
+            localStorage.setItem(key, root.dataset.mode)
+          } catch {
+            // Retain the current choice for this page only.
+          }
+        })
+      })()
+    </script>
     <meta property="og:title" content="Anurag Kumar · Systems in action" />
     <meta
       property="og:description"
@@ -37,14 +79,18 @@
           "alternateName": "anuragkmr45",
           "jobTitle": "Software Engineer",
           "worksFor": { "@type": "Organization", "name": "Hexmon Technology" },
-          "sameAs": ["https://github.com/anuragkmr45", "https://www.linkedin.com/in/anuragkmr45/"]
+          "sameAs": [
+            "https://github.com/anuragkmr45",
+            "https://www.linkedin.com/in/anuragkmr45/",
+            "https://tech-essence-deck-gray.vercel.app/"
+          ]
         }
       }
     </script>
     <link rel="icon" href="mark.svg" />
-    <link rel="preload" href="fonts/fraunces-400-normal.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="fonts/fraunces-400-italic.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="fonts/space-grotesk-400-normal.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="fonts/fraunces-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/fraunces-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/space-grotesk-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="modulepreload" href="artwork.js" />
     <link rel="modulepreload" href="data.js" />
     <link rel="modulepreload" href="components.js" />
@@ -57,6 +103,7 @@
         .tech-switch,
         .demo,
         #motion,
+        .theme-picker,
         .bench,
         #racks,
         #rack-details,
@@ -106,6 +153,24 @@
           ><a href="#experience">Experience</a>
         </nav>
         <div class="head-actions">
+          <label class="theme-picker square" title="Color theme">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <g class="theme-system">
+                <circle cx="12" cy="12" r="8.4" />
+                <path d="M12 3.6a8.4 8.4 0 0 0 0 16.8Z" fill="currentColor" />
+              </g>
+              <g class="theme-light">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+              </g>
+              <path class="theme-dark" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+            </svg>
+            <select id="theme" aria-label="Color theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
           <button id="motion" class="square" aria-label="Pause motion" title="Pause motion" type="button">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" /></svg>
           </button>
@@ -131,7 +196,7 @@
           <div class="actions">
             <a class="button primary" href="#systems">Try the demos <span aria-hidden="true">↓</span></a>
             <a class="textlink" href="https://github.com/anuragkmr45">GitHub ↗</a>
-            <a class="textlink" href="https://www.linkedin.com/in/anuragkmr45/">LinkedIn ↗</a>
+            <a class="textlink" href="https://tech-essence-deck-gray.vercel.app/">Portfolio ↗</a>
           </div>
         </div>
         <figure id="cloud">
@@ -271,6 +336,7 @@
           <a href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md"
             >Engineering notes ↗</a
           >
+          <a href="https://tech-essence-deck-gray.vercel.app/">Portfolio ↗</a>
           <a href="https://www.linkedin.com/in/anuragkmr45/">LinkedIn ↗</a
           ><a href="https://github.com/anuragkmr45">GitHub ↗</a><a href="#top">Back to top ↑</a>
         </div>

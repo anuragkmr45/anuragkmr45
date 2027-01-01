@@ -61,7 +61,9 @@ const layers = [
 ]
 const motion = `@keyframes akdash{to{stroke-dashoffset:-52}}@keyframes akpulse{0%,100%{opacity:.55}55%{opacity:1}}@keyframes akblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@media(prefers-reduced-motion:no-preference){.ak-signal{animation:akdash 2.6s linear infinite}.ak-blink{animation:akpulse 2.4s ease-in-out infinite}.ak-eye{transform-origin:0 -10px;animation:akblink 7s ease infinite}}`
 const signal = (d, color = 'var(--cu)') => wire(d, color, 1.7, 'class="ak-signal" stroke-dasharray="3 23"')
-function board(id, i) {
+function board(id, i, compact) {
+  const vents = (count, path, color, width) =>
+    compact ? wire(repeat(count, path), color, width) : repeat(count, (n) => wire(path(n), color, width))
   const top = 'M-150 0L0-62L150 0L0 62Z'
   const pads = repeat(4, (a) =>
     at(
@@ -81,7 +83,7 @@ function board(id, i) {
     at(
       x,
       y,
-      `<path d="M0 0h28v9H0z" fill="#0b0705" stroke="#906141" stroke-width="1"/>${repeat(6, (n) => wire('M' + (4 + n * 4) + ' 3v3', '#b78252', 1))}`,
+      `<path d="M0 0h28v9H0z" fill="#0b0705" stroke="#906141" stroke-width="1"/>${vents(6, (n) => 'M' + (4 + n * 4) + ' 3v3', '#b78252', 1)}`,
     )
   const face = at(
     0,
@@ -93,7 +95,7 @@ function board(id, i) {
   return `<g>${fill('M-149 0L0 62V83L-149 21Z', 'url(#' + id + 'front)', '#996035')}${fill('M0 62L149 0V21L0 83Z', 'url(#' + id + 'side)', '#a5673d')}
   <g transform="matrix(1 .413 0 1 -149 0)">
     ${i % 2 ? slot(9, 6) + slot(42, 6) : repeat(3, (n) => dot(15 + n * 9, 11, 2, n === 0 ? '#9edaba' : '#edab6a'))}
-    ${repeat(i % 2 ? 12 : 18, (n) => wire('M' + (135 - 5 * n) + ' 6v9', '#c38b5a', 1.3))}
+    ${vents(i % 2 ? 12 : 18, (n) => 'M' + (135 - 5 * n) + ' 6v9', '#c38b5a', 1.3)}
   </g>${face}
   ${fill(top, 'url(#' + id + 'top)', 'url(#' + id + 'rim)', 1.7)}
   ${fill(top, 'url(#' + id + 'grid)')}
@@ -103,11 +105,11 @@ function board(id, i) {
   ${i === 0 ? `<g opacity=".8" transform="scale(.81)">${pads}</g>${fill('M-54 0L0-23L54 0 0 23Z', '#311d10', '#ffca83', 2)}${fill('M-40 0L0-16L40 0 0 16Z', '#432713', '#da8646')}${at(0, -23, robot, 0.93)}` : repeat(4, (n) => wire('M' + (-93 + n * 50) + ' 14l32 13 18-7 21 8', '#af6532', 1))}
   ${dot(-138, 1, 2)}${dot(138, 1, 2)}${dot(0, 57, 2)}</g>`
 }
-function cloud(id = 'hub', auto = false, small = false, labels = true) {
+function cloud(id = 'hub', auto = false, small = false, labels = true, compact = false) {
   let nodes = ''
   for (let i = 4; i >= 0; i--) {
     const y = 100 + 65 * i
-    nodes += `<g transform="translate(202 ${y})"><g class="ak-plane plane${i}" style="--distance:${(4 - i) * 39}px">${board(id, i)}</g></g>`
+    nodes += `<g transform="translate(202 ${y})"><g class="ak-plane plane${i}" style="--distance:${(4 - i) * 39}px">${board(id, i, compact)}</g></g>`
   }
   const links = layers
     .map(([title, tech], i) => {
@@ -121,7 +123,7 @@ function cloud(id = 'hub', auto = false, small = false, labels = true) {
     })
     .join('')
   return `<g class="ak-cloud ${auto ? 'cycle' : ''}" style="${palette}">
-  ${fx(id)}<style>${motion}
+  ${fx(id)}<style>${compact ? '' : motion}
   .ak-plane,.ak-leader,.ak-rail,.ak-built{transition:transform .82s cubic-bezier(.18,.75,.23,1),opacity .48s}
   .ak-built{opacity:0}
   @media(prefers-reduced-motion:no-preference){.cycle .ak-plane{animation:akbuild 12s cubic-bezier(.45,0,.2,1) infinite}.cycle .ak-rail{animation:aklabel 12s infinite}}
@@ -318,8 +320,10 @@ function jobIcon(i) {
  ${wire(icons[['phone', 'monitor', 'chip'][i]], '#ffc283', 2)}
  </g>`
 }
+// Standalone README graphics carry a stylesheet. Inline graphics share the page's copy.
 function shape(w, h, content, alt = '', css = '') {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${alt}" style="${palette}"><style>${motion}${baseStyle}${css}</style>${content}</svg>`
+  const style = css === null ? '' : `<style>${motion}${baseStyle}${css}</style>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${alt}" style="${palette}">${style}${content}</svg>`
 }
 export {
   cloud,

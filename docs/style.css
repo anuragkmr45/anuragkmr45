@@ -1,38 +1,32 @@
 @font-face {
   font-family: Fraunces;
   font-weight: 400;
-  src: url(fonts/fraunces-400-normal.woff) format('woff');
+  src: url(fonts/fraunces-400-normal.woff2) format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: Fraunces;
   font-weight: 400;
   font-style: italic;
-  src: url(fonts/fraunces-400-italic.woff) format('woff');
+  src: url(fonts/fraunces-400-italic.woff2) format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: Grotesk;
   font-weight: 400;
-  src: url(fonts/space-grotesk-400-normal.woff) format('woff');
+  src: url(fonts/space-grotesk-400-normal.woff2) format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: Grotesk;
-  font-weight: 500;
-  src: url(fonts/space-grotesk-500-normal.woff) format('woff');
-  font-display: swap;
-}
-@font-face {
-  font-family: Grotesk;
-  font-weight: 600;
-  src: url(fonts/space-grotesk-600-normal.woff) format('woff');
+  font-weight: 500 600;
+  src: url(fonts/space-grotesk-600-normal.woff2) format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: Mono;
   font-weight: 500;
-  src: url(fonts/jetbrains-mono-500-normal.woff) format('woff');
+  src: url(fonts/jetbrains-mono-500-normal.woff2) format('woff2');
   font-display: swap;
 }
 :root {
@@ -45,6 +39,14 @@
   --white: #f6ebda;
   --tint: #302115;
   --sans: Grotesk, Arial, sans-serif;
+  --cloud-title: #f9e8d4;
+  --cloud-note: #d9a97d;
+  --cloud-route: #ffb475;
+  --ink: #fff3e1;
+  --caption: #cbb8a4;
+  --fault: #ffa47c;
+  --success: #a9d7b6;
+  --route: #ffb475;
   --mono: Mono, monospace;
   --serif: Fraunces, Georgia, serif;
   font: 16px/1.55 var(--sans);
@@ -1493,8 +1495,10 @@ figcaption {
   .drift {
     animation: lantern 15s ease-in-out alternate infinite;
   }
-  .traveller {
-    animation: travel 16s steps(360) infinite;
+  @media (min-width: 841px) {
+    .traveller {
+      animation: travel 16s steps(360) infinite;
+    }
   }
   .hero .identity {
     animation: rise 0.62s ease-out both;
@@ -1526,11 +1530,11 @@ figcaption {
 @keyframes lantern {
   from {
     opacity: 0.69;
-    transform: translate(-7%, 5%) scale(0.96);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   to {
     opacity: 1;
-    transform: translate(8%, -4%) scale(1.09);
+    transform: translate3d(9%, -5%, 0) scale(1.09);
   }
 }
 @keyframes travel {
@@ -1629,4 +1633,203 @@ noscript a {
   color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Use the same appearance setting for the page, controls and inline artwork. */
+.theme-picker {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.theme-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font: 16px var(--sans);
+  cursor: inherit;
+  opacity: 0;
+}
+.theme-picker:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.theme-picker svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.7;
+}
+.theme-picker svg > * { display: none; }
+[data-mode='system'] .theme-system,
+[data-mode='light'] .theme-light,
+[data-mode='dark'] .theme-dark { display: block; }
+@media (min-width: 1080px) {
+  .theme-picker {
+    width: 112px;
+    border: 1px solid var(--rim);
+    border-radius: 8px;
+    justify-content: flex-start;
+    padding-left: 11px;
+  }
+  .theme-picker svg { width: 18px; }
+  .theme-picker::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+  }
+  .theme-picker select {
+    appearance: none;
+    padding: 0 0 0 36px;
+    opacity: 1;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .theme-picker option { background: var(--bg); color: var(--white); }
+}
+.head-actions { gap: 4px; }
+.head-actions .contact { margin-left: 8px; }
+#stack-art :is(.ak-leader, .ak-built) text { fill: var(--cloud-title); }
+#stack-art .ak-leader text:last-child,
+#stack-art .ak-built text:nth-of-type(2),
+#stack-art .ak-built text:nth-of-type(n+4) { fill: var(--cloud-note); }
+#stack-art .ak-signal { stroke: var(--cloud-route); }
+
+:root[data-scheme='light'] {
+  color-scheme: light;
+  --bg: #fffbf5;
+  --paper: #fffdf9;
+  --rim: #d9c7b5;
+  --quiet: #57483d;
+  --gold: #8c4318;
+  --white: #291c14;
+  --tint: #f8e6d4;
+  --cloud-title: #321f13;
+  --cloud-note: #733917;
+  --cloud-route: #ad501a;
+  --ink: #2b1d14;
+  --caption: #53443a;
+  --success: #126346;
+  --fault: #9b301c;
+  --route: #984513;
+}
+[data-scheme='light'] body {
+  background:
+    radial-gradient(ellipse 70% 18% at 4% 38%, #f5b2b82e, transparent),
+    radial-gradient(ellipse 60% 22% at 93% 53%, #78d6c72e, transparent),
+    radial-gradient(ellipse 80% 15% at 20% 85%, #ffc48630, transparent);
+}
+[data-scheme='light'] .sky {
+  background:
+    radial-gradient(ellipse 46% 49% at 89% 13%, #9cdbd47e, transparent),
+    radial-gradient(ellipse 56% 86% at 65% 42%, #ffdbab8c, transparent),
+    radial-gradient(ellipse 47% 69% at 3% 14%, #ffcec755, transparent);
+}
+[data-scheme='light'] .drift {
+  background:
+    radial-gradient(ellipse 44% 42% at 44% 41%, #ffa25255, transparent),
+    radial-gradient(ellipse 36% 38% at 72% 62%, #ea8e9b53, transparent);
+}
+[data-scheme='light'] #spectrum stop:nth-child(3) { stop-color: #a9521b; }
+[data-scheme='light'] #spectrum stop:last-child { stop-color: #08716a; }
+[data-scheme='light'] header {
+  border-color: #6d40152b;
+  background: linear-gradient(115deg, #ffffff75, #fffaf54d, #ffffff47);
+}
+[data-scheme='light'] :is(header .contact, figure .line) {
+  background: linear-gradient(130deg, #ffffffb8, #fff9f279);
+  border-color: #b87950ab;
+  box-shadow: inset 0 1px #fff;
+}
+[data-scheme='light'] :is(.contact, .line):hover { background: #fffaf2; border-color: var(--gold); }
+[data-scheme='light'] .hero em {
+  background-image: linear-gradient(112deg, #763714 3%, #b95219 41%, #983841 73%, #884115);
+}
+[data-scheme='light'] .primary {
+  background: linear-gradient(112deg, #673408, #993c13 49%, #92302d);
+  color: #fffbf5;
+  box-shadow: inset 0 1px #ffe8ce50, 0 4px 15px #97400922;
+}
+[data-scheme='light'] .primary:hover { box-shadow: 0 6px 24px #ae571839; }
+[data-scheme='light'] #stack-art .ak-cloud ellipse { opacity: 0.5; }
+[data-scheme='light'] #layers {
+  background: linear-gradient(90deg, #dfad83, #a55424 52%, #31837f) center/100% 3px no-repeat;
+}
+[data-scheme='light'] :is(.demo, .bench) {
+  border-color: #b987595c;
+  box-shadow: inset 0 1px #fff, 0 16px 36px #4822010c;
+}
+[data-scheme='light'] .patterned {
+  background:
+    radial-gradient(ellipse 67% 100% at 94% 0%, color-mix(in srgb, var(--wash) 52%, transparent), transparent),
+    linear-gradient(90deg, #a5652409 1px, transparent 1px) 0 0/28px 28px,
+    linear-gradient(#a5652409 1px, transparent 1px) 0 0/28px 28px,
+    linear-gradient(135deg, #ffffffc9, #fffaf3bb);
+}
+[data-scheme='light'] #scene::before { opacity: 0.44; }
+[data-scheme='light'] #steps button {
+  color: #105037;
+  background: #ecf8ef;
+  border-color: #5d9079;
+}
+[data-scheme='light'] #steps button.missing {
+  color: #902e15;
+  border-color: #d48660;
+  background: #ffefdf;
+}
+[data-scheme='light'] #racks { background: radial-gradient(ellipse 61% 55% at 48% 65%, #db8b381a, transparent); }
+[data-scheme='light'] #racks svg ellipse { opacity: 0.14; }
+[data-scheme='light'] #rack-details .technology span,
+[data-scheme='light'] #racks button:hover { color: var(--gold); }
+[data-scheme='light'] .bench { background: linear-gradient(135deg, #ffffffbc, #fff8f0cb 75%, #ffedde83); }
+[data-scheme='light'] #tests button { border-bottom-color: var(--rim); }
+[data-scheme='light'] #tests button span { color: #815334; }
+[data-scheme='light'] #tests button:hover { background: #f7ebde; }
+[data-scheme='light'] .rail { background: #e7dace; }
+[data-scheme='light'] .rail div { background: linear-gradient(90deg, #873819, #c76a29); }
+[data-scheme='light'] .bar:nth-child(2) .rail div { background: linear-gradient(90deg, #12554f, #258272); }
+[data-scheme='light'] footer {
+  background:
+    radial-gradient(ellipse at 12% 100%, #e6903b30, transparent 71%),
+    linear-gradient(112deg, #fff4e9, #fff5f1 64%, #e5f5ee);
+}
+[data-scheme='light'] #signoff {
+  background: #382418;
+  border-radius: 50%;
+  padding: 6px;
+}
+@media (max-width: 980px) {
+  .head-actions { gap: 0; }
+  .head-actions .contact { margin-left: 3px; }
+}
+@media (min-width: 841px) and (max-width: 949px) {
+  .head { gap: 10px; }
+  .wordmark { font-size: 14px; gap: 7px; }
+  nav { gap: 14px; font-size: 14px; }
+  .contact { padding: 9px 10px; }
+}
+@media (max-width: 450px) {
+  .head-actions .contact { padding-inline: 9px; font-size: 12px; }
+  .head-actions .square { width: 36px; }
+  .head { column-gap: 4px; }
+}
+@media (max-width: 366px) {
+  .wordmark img { display: none; }
+  .head-actions .contact { padding-inline: 7px; }
+  .head-actions .contact span { display: none; }
+}
+@media (max-width: 840px) {
+  /* A static light trail keeps the moving cloud and glow on independent layers. */
+  .sky svg { mask-image: none; opacity: 0.45; }
+  .sky .traveller { display: none; }
+  #stack-art .ak-signal { animation: none; }
 }

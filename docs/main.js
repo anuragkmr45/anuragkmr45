@@ -1,6 +1,10 @@
-import { cloud, shape, scene, tower, jobIcon, at, robot } from './artwork.js'
+import { cloud, shape as standaloneShape, motion, baseStyle, scene, tower, jobIcon, at, robot } from './artwork.js'
 import { stories, measurements, stacks } from './data.js'
 
+const shared = document.createElement('style')
+shared.textContent = motion + baseStyle
+document.head.append(shared)
+const shape = (w, h, content, alt) => standaloneShape(w, h, content, alt, null)
 const get = (id) => document.getElementById(id)
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 let paused = reduced.matches
@@ -25,7 +29,7 @@ reduced.addEventListener('change', () => {
 get('stack-art').innerHTML = shape(
   620,
   510,
-  cloud('hub', false, true),
+  cloud('hub', false, true, true, true),
   'Proposed cloud with five layers, hardware, compute, orchestration, identity and app access.',
 )
 const spacing = get('layers')
@@ -187,14 +191,29 @@ function pickRack(index) {
 }
 get('racks').innerHTML = stacks
   .map(
-    (group, k) =>
-      `<button type="button" aria-label="${group[0]}" aria-controls="rack-details">${shape(160, 181, tower(k), group[0] + ' server rack')}<span>${group[0]}</span></button>`,
+    (group) =>
+      `<button type="button" aria-label="${group[0]}" aria-controls="rack-details"><svg viewBox="0 0 160 181" width="160" height="181" aria-hidden="true"></svg><span>${group[0]}</span></button>`,
   )
   .join('')
 get('racks')
   .querySelectorAll('button')
   .forEach((btn, k) => (btn.onclick = () => pickRack(k)))
 pickRack(0)
+
+// Reserve each rack's size but build its SVG only as the stack approaches the viewport.
+function populateRacks() {
+  get('racks').querySelectorAll('svg').forEach((svg, k) => {
+    svg.innerHTML = tower(k)
+  })
+}
+if ('IntersectionObserver' in window) {
+  const racks = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    racks.disconnect()
+    populateRacks()
+  }, { rootMargin: '420px' })
+  racks.observe(get('racks'))
+} else populateRacks()
 
 get('tests').innerHTML = measurements
   .map((t, i) => `<button type="button" aria-controls="result"><span>${number(i)}</span>${t.name}</button>`)
@@ -237,7 +256,17 @@ function openLink() {
   if (id && get(id))
     requestAnimationFrame(() => get(id).scrollIntoView({ behavior: 'instant', block: 'start' }))
 }
-pickStory(current)
-pickTest(0)
+// Avoid constructing a default scene or benchmark before opening a shared deep link.
+const initial = location.hash.slice(1)
+if (!simIds.includes(initial)) updateScene()
+if (!testIds.includes(initial)) pickTest(0)
 window.addEventListener('hashchange', openLink)
-if (location.hash) document.fonts.ready.then(openLink)
+if (location.hash) {
+  openLink()
+  // Fonts may finish after the initial fragment jump on a cold connection.
+  const target = simIds.includes(initial) ? 'systems' : testIds.includes(initial) ? 'benchmarks' : initial
+  document.fonts.ready.then(() => {
+    if (location.hash.slice(1) === initial && get(target) && Math.abs(get(target).getBoundingClientRect().top) < 90)
+      get(target).scrollIntoView({ behavior: 'instant', block: 'start' })
+  })
+}

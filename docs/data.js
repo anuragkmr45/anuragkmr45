@@ -1,0 +1,260 @@
+const git = 'https://github.com/anuragkmr45/'
+const origin = git + 'anuragkmr45/blob/main/engineering-notes.md'
+const secure = git + 'secure-transmission/blob/main/'
+const sig = secure + 'docs/CASE_STUDY.md#signature-migration-cost-in-bytes'
+const darshan = git + 'DARSHAN-SIGNAGE/blob/release-02/'
+const linkPulse = git + 'LinkPulse/blob/master/docs/measurements.md#'
+const invoice = git + 'Fixcerta/blob/master/docs/invoice-review.md'
+const sobiv = git + 'Sobiv/blob/main/docs/HANDBOOK.md'
+
+const stories = [
+  {
+    id: 'streaming',
+    tab: 'Live streaming',
+    name: 'DARSHAN',
+    scope: 'Playback simulation',
+    title: 'A lecture loses its live feed',
+    nodes: ['video', 'cache', 'screen'],
+    fault: 0,
+    labels: [
+      ['Live feed', 'Backup ready', 'Live lecture'],
+      ['Signal lost', 'Cache active', 'Backup playing'],
+    ],
+    tech: [
+      ['LiveKit', 'Electron', 'WebRTC'],
+      ['LiveKit', '10 GiB LRU', 'SHA-256'],
+    ],
+    caption: [
+      'The player waits for a decoded frame before replacing the backup with live video.',
+      'The player switches to a verified local copy while it can still reach the site backend.',
+    ],
+    actions: ['Drop stream', 'Restore stream'],
+    link: darshan + 'README.md#live-streaming',
+    note: origin + '#darshan',
+  },
+  {
+    id: 'access',
+    tab: 'Zero Trust',
+    name: 'Secure Transmission',
+    scope: 'Policy simulation',
+    title: 'A VPN stays up after access ends',
+    nodes: ['laptop', 'gateway', 'erp'],
+    fault: 1,
+    labels: [
+      ['VPN active', 'Grant valid', 'ERP allowed'],
+      ['VPN active', 'Revoked', 'ERP blocked'],
+    ],
+    tech: [['IPsec', 'nftables', 'Envoy · mTLS']],
+    caption: [
+      'The grant allows this laptop to reach the ERP listener and its DNS relay.',
+      'The gateway withdraws the ERP rules and clears matching connections. The VPN can stay connected.',
+    ],
+    actions: ['Revoke access', 'Grant access'],
+    link: secure + 'docs/ARCHITECTURE.md',
+    note: origin + '#secure-transmission',
+  },
+  {
+    id: 'signatures',
+    tab: 'PQC',
+    name: 'Post-quantum signatures',
+    scope: 'Verifier simulation',
+    title: 'One grant needs both signatures',
+    nodes: ['mail', 'stamps', 'locked'],
+    fault: 1,
+    labels: [
+      ['One grant', 'Two valid', 'Accepted'],
+      ['One grant', 'One missing', 'Rejected'],
+    ],
+    tech: [['Assertion', 'Dual check', 'Strict policy']],
+    caption: [
+      'Both signatures cover the same assertion. The verifier also checks the binding and expiry.',
+      'The strict verifier refuses the grant if either signature is absent. The IKEv2 exchange stays unchanged.',
+    ],
+    actions: ['Remove ML-DSA-65', 'Restore ML-DSA-65'],
+    link: sig,
+    note: origin + '#post-quantum-signatures',
+  },
+  {
+    id: 'agents',
+    tab: 'Coding agents',
+    name: 'Sobiv × Fixcerta',
+    scope: 'Design exercise',
+    title: 'A patch blocks the wrong people',
+    nodes: ['trace', 'patch', 'reviewer'],
+    fault: 1,
+    labels: [
+      ['Trace bug', 'Draft fix', 'Review pending'],
+      ['Rule traced', '2 conflicts', 'Return patch'],
+    ],
+    tech: [
+      ['Sobiv', 'Agent', 'Human review'],
+      ['Sobiv', 'Verifier', 'Human review'],
+    ],
+    caption: [
+      'An agent proposes an owner-only invoice rule to block cross-company reads. The billing owner controls the test cases.',
+      'The independent review finds two conflicts in six cases. Managers lose team access and Finance loses company-wide access.',
+    ],
+    actions: ['Check the patch', 'Reset review'],
+    link: invoice,
+    note: sobiv,
+  },
+]
+const measurements = [
+  {
+    id: 'encoding',
+    name: 'FFmpeg encoding',
+    title: 'Time to encode a 10-second clip',
+    big: '69% less time',
+    mini: '69% less time',
+    short: '1080p motion clip',
+    rows: [
+      ['High', 6.79, '6.79 s'],
+      ['Medium', 2.1, '2.10 s'],
+    ],
+    micro: '45 trials · Apple M4',
+    text: 'On one high-motion sample, Medium also produced a 28.9% smaller file, 7.06 MB versus 9.93 MB. High remains the default.',
+    link: darshan + 'README.md#encoding-trade-offs',
+  },
+  {
+    id: 'policy',
+    name: 'Policy preparation',
+    title: 'Compile 1,800 directional permits',
+    big: '9.116 ms p95',
+    mini: '9.116 ms p95',
+    short: '300 tunnel addresses',
+    rows: [
+      ['Median', 8.111, '8.111 ms'],
+      ['p95', 9.116, '9.116 ms'],
+    ],
+    micro: '100 samples · Apple M4',
+    text: 'Signing, verification and compilation for 900 permissions across 300 synthetic tunnel addresses. Kernel installation and tunnel setup are excluded.',
+    link: secure + 'docs/portfolio/measurements.json',
+  },
+  {
+    id: 'reject',
+    name: 'Invalid grants',
+    title: 'Reject invalid assertions',
+    big: '11 of 11 rejected',
+    mini: '11 of 11 rejected',
+    short: 'Strict verifier',
+    dots: [11, 11],
+    rows: [
+      ['Bindings', 7, '7 / 7'],
+      ['Missing signature', 2, '2 / 2'],
+      ['Expired', 1, '1 / 1'],
+      ['Legacy', 1, '1 / 1'],
+    ],
+    micro: 'Local verifier · ephemeral keys',
+    text: 'Seven changed bindings, either signature missing, an expired assertion and a legacy envelope all failed the strict policy.',
+    link: sig,
+  },
+  {
+    id: 'overhead',
+    name: 'Signature overhead',
+    title: 'Size of a serialized assertion',
+    big: '7,700 bytes',
+    mini: '7,700 bytes',
+    short: 'Dual-signed envelope',
+    rows: [
+      ['Legacy', 1156, '1,156 B'],
+      ['Dual', 7700, '7,700 B'],
+    ],
+    micro: 'Ed25519 + ML-DSA-65',
+    text: 'The full envelope includes both signatures, encoding and metadata. This is the size I would test against gateway request limits.',
+    link: secure + 'docs/portfolio/measurements.json',
+  },
+  {
+    id: 'playback',
+    name: 'Live playback',
+    title: 'Authorization renewals',
+    big: '348 of 348',
+    mini: '348 of 348',
+    short: 'One Windows player',
+    dots: [348, 348],
+    rows: [
+      ['Renewed', 348, '348'],
+      ['Timeouts', 0, '0'],
+      ['Fallbacks', 0, '0'],
+    ],
+    micro: '15 min 29.5 s · one Windows player',
+    text: 'The retest recorded 1,834 healthy samples and no unexpected fallbacks. Earlier renewal failures remain unexplained. Multi-screen capacity still needs testing.',
+    link: darshan + 'README.md#engineering-results',
+  },
+  {
+    id: 'lookup',
+    name: 'SQLite lookup',
+    title: 'Fetch the same 20 sighting IDs',
+    big: '30.3 µs median',
+    mini: '30.3 µs median',
+    short: 'Existing index',
+    rows: [
+      ['Forced scan', 1136.7, '1,136.7 µs'],
+      ['Indexed', 30.3, '30.3 µs'],
+    ],
+    micro: '20,000 synthetic records · warm reads',
+    text: 'The existing index returned the same ordered IDs in 97.3% less time. The measurement isolates one query and excludes HTTP and detection.',
+    link: git + 'sightline/blob/main/docs/benchmarks/README.md#timeline-lookup',
+  },
+  {
+    id: 'tls',
+    name: 'Mutual TLS',
+    title: 'Round trips under 2 ms',
+    big: '297 of 300',
+    mini: '297 of 300',
+    short: 'Under 2 ms · loopback',
+    dots: [297, 300],
+    rows: [
+      ['Median', 738, '738 µs'],
+      ['p95', 1365, '1,365 µs'],
+      ['p99', 1909, '1,909 µs'],
+    ],
+    micro: '3 runs · macOS loopback',
+    text: 'A C++17 client and Java 21 service exchanged 64-byte requests over established mutual TLS 1.3 connections on one machine.',
+    link: linkPulse + 'established-round-trips',
+  },
+  {
+    id: 'recovery',
+    name: 'Service recovery',
+    title: 'Verify a reply after a restart',
+    big: '30 of 30',
+    mini: '30 of 30',
+    short: 'Service restarts',
+    dots: [30, 30],
+    rows: [
+      ['Detection', 393, '393 ms'],
+      ['Recovery', 1062, '1,062 ms'],
+      ['Full gap', 1482, '1,482 ms'],
+    ],
+    micro: 'Service restarts · macOS loopback',
+    text: 'Recovery starts at disconnect detection and ends at the first verified reply. Each value is its own median across trials, including the full gap.',
+    link: linkPulse + 'reading-the-timeline',
+  },
+]
+const stacks = [
+  ['Applications', 'React', 'TypeScript', 'Next.js', 'React Native', 'Node.js'],
+  ['Services', 'Fastify', 'Go', 'Python', 'WebRTC', 'pg-boss'],
+  ['Data', 'PostgreSQL', 'Valkey', 'MinIO', 'SQLite', 'Redis'],
+  ['Infrastructure', 'Linux', 'Docker', 'Envoy', 'strongSwan', 'nftables'],
+  ['Observability', 'Prometheus', 'Grafana', 'OpenTelemetry', 'Git', 'Vitest'],
+]
+const career = [
+  [
+    'UDBHA',
+    'Mobile development',
+    'I built reusable React Native components and integrated Redux, Firebase and in-app encryption.',
+    'Full-Stack Mobile App Developer',
+  ],
+  [
+    'CARS24',
+    'Web applications',
+    'I built customer and CRM workflows with React and Next.js, and worked on dealer chat, wallet and notifications.',
+    'Software Developer Intern',
+  ],
+  [
+    'Hexmon Technology',
+    'Distributed systems',
+    'I work on private networks, application access, media delivery and on-site deployments.',
+    'Software Engineer',
+  ],
+]
+export { stories, measurements, stacks, career, origin }

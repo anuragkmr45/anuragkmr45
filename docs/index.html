@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anurag Kumar — Software Engineer at Hexmon Technology</title>
+    <meta
+      name="description"
+      content="Explore Anurag Kumar’s work on distributed systems, private cloud, network access, post-quantum signatures and coding agents through interactive illustrations and local benchmarks."
+    />
+    <meta name="theme-color" content="#100d0a" />
+    <meta property="og:title" content="Anurag Kumar · Systems in action" />
+    <meta
+      property="og:description"
+      content="Drop a live stream, revoke an access grant, or test a two-signature policy in a simulation."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/fraunces-400-normal.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="fonts/fraunces-400-italic.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#systems">Skip to the demos</a>
+    <header>
+      <div class="wrap head">
+        <a class="wordmark" href="#top"><img width="34" height="34" src="mark.svg" alt="" />anuragkmr45</a>
+        <nav aria-label="Portfolio">
+          <a href="#systems">Systems</a><a href="#stack">Stack</a><a href="#benchmarks">Benchmarks</a
+          ><a href="#experience">Experience</a>
+        </nav>
+        <div class="head-actions">
+          <button id="motion" class="square" aria-label="Pause motion" title="Pause motion" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" /></svg>
+          </button>
+          <a class="contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="name">
+        <div class="identity">
+          <div class="eyebrow city">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22C9 18 4.5 14 4.5 9a7.5 7.5 0 1 1 15 0c0 5-4.5 9-7.5 13Z" />
+              <circle cx="12" cy="9" r="2.6" /></svg
+            >Hyderabad, India
+          </div>
+          <h1 id="name">Anurag <em>Kumar</em></h1>
+          <p class="position">Software Engineer at <strong>Hexmon Technology</strong></p>
+          <p class="lead">
+            I build distributed systems for private networks, from video players that recover a lost stream to
+            gateways that know when to cut access.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#systems">Try the demos <span aria-hidden="true">↓</span></a>
+            <a class="textlink" href="https://github.com/anuragkmr45">GitHub ↗</a>
+            <a class="textlink" href="https://www.linkedin.com/in/anuragkmr45/">LinkedIn ↗</a>
+          </div>
+        </div>
+        <figure id="cloud">
+          <div id="stack-art"></div>
+          <figcaption>
+            <a
+              href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md#private-cloud"
+              class="cloud-note"
+              >Private cloud <span>· design ↗</span></a
+            >
+            <button type="button" id="assemble" class="button line" aria-controls="stack-art">
+              Assemble layers
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <noscript
+        ><div class="wrap">
+          Enable JavaScript to try the illustrated simulations. You can also
+          <a href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md"
+            >read the architecture and results on GitHub</a
+          >.
+        </div></noscript
+      >
+      <section id="systems" class="chapter wrap">
+        <div class="chapter-title">
+          <h2>Systems <em>in action</em></h2>
+          <label class="tech-switch"
+            ><input type="checkbox" id="tech" checked /><span></span>Tech labels</label
+          >
+        </div>
+        <div id="choices" class="choices" role="group" aria-label="Simulations"></div>
+        <div class="demo patterned" id="demo">
+          <div class="demo-top">
+            <div>
+              <p id="scope" class="eyebrow"></p>
+              <h3 id="scenario"></h3>
+            </div>
+            <button type="button" class="button primary" id="trigger"></button>
+          </div>
+          <div id="scene"></div>
+          <div id="steps" hidden></div>
+          <div class="demo-foot">
+            <p id="decision" aria-live="polite"></p>
+            <div class="links"><a id="proof">Source ↗</a><a id="notes">Notes ↗</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter wrap" id="stack">
+        <div class="chapter-title">
+          <h2>Inside the <em>stack</em></h2>
+          <span class="aside">Select a rack to see how I use it</span>
+        </div>
+        <div id="racks" role="group" aria-label="Technology groups"></div>
+        <div id="rack-details" aria-live="polite"></div>
+      </section>
+      <section id="benchmarks" class="chapter wrap">
+        <div class="chapter-title">
+          <h2>Measured <em>locally</em></h2>
+          <span class="aside">Eight experiments · Source data linked</span>
+        </div>
+        <div class="bench">
+          <div id="tests" role="group" aria-label="Benchmarks"></div>
+          <div class="result" id="result" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="chapter wrap" id="experience">
+        <div class="chapter-title">
+          <h2>From mobile apps <em>to infrastructure</em></h2>
+        </div>
+        <ol id="journey"></ol>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div id="signoff"></div>
+        <div>
+          <h2>Let’s <em>talk.</em></h2>
+          <a class="mail" href="mailto:anurag45kmr@gmail.com">anurag45kmr@gmail.com ↗</a>
+        </div>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/anuragkmr45/">LinkedIn ↗</a
+          ><a href="https://github.com/anuragkmr45">GitHub ↗</a><a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

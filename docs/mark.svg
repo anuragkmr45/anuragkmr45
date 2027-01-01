@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="Anurag">
+<rect x=".5" y=".5" width="35" height="35" rx="9" stroke="#966542" fill="#20160e"/>
+<path d="M12 9C5 9 13 18 5 18C13 18 5 27 12 27M24 9C31 9 23 18 31 18C23 18 31 27 24 27" fill="none" stroke="#ffbf89" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M14 15Q21 11 21 17V23M21 17Q12 16 14 21Q17 25 21 20" fill="none" stroke="#fff1d8" stroke-width="2" stroke-linecap="round"/>
+</svg>

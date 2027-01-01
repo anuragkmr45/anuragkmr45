@@ -284,8 +284,11 @@ const icons = {
   phone: 'M-11-17h22v34h-22ZM-4-12H4M-1 12H1',
   chip: 'M-12-12h24v24h-24zM-5-5H5V5H-5ZM-6-18v6M6-18v6M-6 12v6M6 12v6M-18-6h6M-18 6h6M12-6h6M12 6h6',
 }
-function tower(i) {
+function stackIcon(i) {
   const marks = ['monitor', 'flow', 'data', 'globe', 'pulse']
+  return wire(icons[marks[i]], i === 4 ? '#a9d7b6' : '#ffbc80', 2.4)
+}
+function tower(i) {
   const blocks = repeat(5, (k) =>
     at(
       7,
@@ -304,7 +307,7 @@ function tower(i) {
  <g transform="matrix(1 .195 0 1 21 29)">
  <rect width="82" height="123" fill="#1a100b" stroke="#d4a372"/>
  <rect x="6" y="5" width="70" height="41" rx="2" fill="#332419" stroke="#805331"/>
- ${at(41, 25, wire(icons[marks[i]], i === 4 ? '#a9d7b6' : '#ffbc80', 2.4), 0.8)}${blocks}</g>
+ ${at(41, 25, stackIcon(i), 0.8)}${blocks}</g>
  ${wire('M103 45v123', '#ffc481', 1.6)}${wire('M106 164l30-15', '#744831', 2)}${signal('M106 164l30-15')}
  </g>`
 }
@@ -320,6 +323,7 @@ export {
   cloud,
   scene,
   tower,
+  stackIcon,
   shape,
   jobIcon,
   txt,

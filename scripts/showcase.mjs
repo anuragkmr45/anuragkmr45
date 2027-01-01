@@ -5,14 +5,12 @@ import {
   cloud,
   shape,
   scene,
-  tower,
+  stackIcon,
   jobIcon,
   txt,
   at,
-  dot,
   wire,
   signal,
-  fx,
   mono,
   sans,
   repeat,
@@ -58,72 +56,103 @@ function save(name, m, w, h, title, art, css = '', serifFace = false) {
 }
 const arrow = (x, y) => wire('M' + x + ' ' + y + 'l12 -12m-11 0h11v11', gold, 2.3)
 function hero(m) {
-  let body = m
-    ? cap(26, 42, 'HYDERABAD, INDIA', 16) +
-      heading(23, 111, 'Anurag', 67) +
-      heading(254, 111, 'Kumar', 65, true) +
-      txt(26, 156, 'Software Engineer at Hexmon Technology', 22, white) +
-      txt(26, 191, 'Private cloud / Network security / PQC', 18, gold, 'start', mono) +
-      at(5, 213, cloud('mast', true, true), 0.78) +
-      cap(27, 640, 'PRIVATE CLOUD  /  DESIGN', 16) +
-      arrow(453, 639)
-    : cap(47, 59, 'HYDERABAD, INDIA', 16) +
-      heading(40, 166, 'Anurag', 114) +
-      heading(46, 270, 'Kumar', 112, true) +
+  const stack = cloud('mast', true, true)
+  const art = m
+    ? cap(22, 36, 'HYDERABAD, INDIA', 16) +
+      heading(18, 101, 'Anurag', 56) +
+      heading(210, 101, 'Kumar', 55, true) +
+      txt(22, 144, 'Software Engineer', 24, white) +
+      txt(22, 174, 'at Hexmon Technology', 21, sub) +
+      at(270, 100, stack, 0.405) +
+      txt(22, 224, 'Private cloud', 19, gold, 'start', mono) +
+      txt(22, 252, 'Network security', 19, gold, 'start', mono) +
+      txt(22, 280, 'PQC', 19, gold, 'start', mono)
+    : cap(44, 52, 'HYDERABAD, INDIA', 18) +
+      heading(36, 156, 'Anurag', 103) +
+      heading(387, 156, 'Kumar', 102, true) +
       txt(
-        48,
-        328,
+        44,
+        214,
         'Software Engineer at Hexmon Technology',
-        23,
+        29,
         white,
         'start',
         sans,
-        'letter-spacing="-.55"',
+        'letter-spacing="-.65"',
       ) +
-      txt(48, 366, 'Private cloud / Network security / PQC', 17, gold, 'start', mono) +
-      cap(48, 442, 'EXPLORE THE SYSTEMS', 16) +
-      arrow(270, 441) +
-      at(533, 8, cloud('mast', true, true), 0.88) +
-      cap(703, 461, 'PRIVATE CLOUD  /  DESIGN', 15)
+      txt(44, 270, 'Private cloud / Network security / PQC', 22, gold, 'start', mono) +
+      at(721, -1, stack, 0.66)
   save(
     'intro',
     m,
-    m ? 490 : 1080,
-    m ? 670 : 488,
+    m ? 460 : 1080,
+    m ? 316 : 320,
     'Anurag Kumar · Software Engineer at Hexmon Technology · Private cloud design',
-    body,
-    '',
+    art,
+    '.ak-cloud .ak-leader,.ak-cloud .ak-built{display:none}',
     true,
+  )
+}
+function highlights(m) {
+  const w = m ? 460 : 1080
+  let art = cap(m ? 21 : 32, m ? 35 : 39, 'LOCAL TESTS', m ? 17 : 18)
+  art += wire(m ? 'M165 29H385' : 'M183 33H1001', rim) + arrow(w - 45, m ? 34 : 39)
+  const byId = Object.fromEntries(measurements.map((row) => [row.id, row]))
+  const entries = [
+    [byId.playback.dots.join('/'), 'Authorization renewals', 'One Windows player'],
+    [byId.policy.big.replace(' p95', ''), 'Policy preparation, p95', '900 permissions'],
+    [byId.reject.dots.join('/'), 'Invalid grants rejected', 'Ed25519 + ML-DSA-65'],
+  ]
+  entries.forEach(([v, label, note], i) => {
+    if (m) {
+      const y = 89 + 86 * i
+      if (i) art += wire(`M22 ${y - 48}H438`, rim)
+      art +=
+        txt(21, y + 5, v, 28, white, 'start', mono, 'letter-spacing="-1.2"') +
+        txt(184, y - 9, label, 21, gold) +
+        txt(184, y + 18, note, 18, sub)
+    } else {
+      const x = 32 + i * 360
+      if (i) art += wire(`M${x - 32} 61V171`, rim)
+      art +=
+        txt(x, 99, v, 46, white, 'start', sans, 'letter-spacing="-1.5"') +
+        txt(x, 136, label, 24, gold) +
+        txt(x, 169, note, 19, sub, 'start', mono)
+    }
+  })
+  save(
+    'highlights',
+    m,
+    w,
+    m ? 305 : 202,
+    'Selected local tests. Open the portfolio for methods and source data.',
+    art,
   )
 }
 function sample(m, i) {
   const entries = [
-    ['LIVE STREAMING', 'Drop the stream', 'Verified video takes over.'],
-    ['ZERO TRUST', 'Revoke a grant', 'The VPN stays connected.'],
-    ['POST-QUANTUM', 'Check a signature', 'Both signatures required.'],
-    ['AGENTIC AI  /  DESIGN', 'Review a patch', 'Two billing roles lose access.'],
+    ['LIVE STREAMING', 'Drop the live stream', 'A verified backup takes over.'],
+    ['ZERO TRUST VPN', 'Revoke app access', 'The VPN stays connected.'],
+    ['POST-QUANTUM SIGNATURES', 'Remove a signature', 'The verifier requires both.'],
+    ['CODING AGENTS  /  DESIGN', 'Review a patch', 'Find two broken billing rules.'],
   ]
   const [title, action, caption] = entries[i]
-  const w = m ? 460 : 1080,
-    h = m ? 273 : 213
-  const words = m
-    ? cap(20, 31, title, 15) +
-      txt(19, 69, action, 28, white, 'start', sans, regular) +
-      arrow(418, 64) +
-      at(5, 89, scene(i, true, true))
-    : cap(34, 52, title, 16) +
-      txt(33, 102, action, 29, white, 'start', sans, regular) +
-      txt(34, 137, caption, 18, sub) +
-      cap(34, 182, 'TRY IT', 14) +
-      arrow(107, 182) +
-      wire('M343 27V186', rim) +
-      at(360, 13, scene(i, false, true), 0.733)
-  save(stories[i].id, m, w, h, title + ' · ' + action, words)
+  const art = m
+    ? cap(19, 31, title, 17) +
+      txt(18, 70, action, 29, white, 'start', sans, regular) +
+      arrow(417, 65) +
+      at(5, 91, scene(i, true, true))
+    : cap(35, 43, title, 18) +
+      txt(33, 89, action, 33, white, 'start', sans, regular) +
+      txt(35, 126, caption, 22, sub) +
+      cap(35, 172, 'TRY IT', 17) +
+      arrow(123, 172) +
+      wire('M433 23V179', rim) +
+      at(473, 4, scene(i, true, true), 1.17)
+  save(stories[i].id, m, m ? 460 : 1080, m ? 270 : 204, title + ' · ' + action, art)
 }
+
 function room(m) {
-  const w = m ? 460 : 1080,
-    h = m ? 543 : 312
-  let a = ''
   const tags = [
     ['TypeScript', 'React · Next.js'],
     ['Go · Fastify', 'Python · WebRTC'],
@@ -131,24 +160,30 @@ function room(m) {
     ['Linux · Docker', 'Envoy · IPsec'],
     ['Prometheus', 'Grafana · OTel'],
   ]
-  stacks.forEach(([label], i) => {
-    const x = 108 + i * 216,
-      y = 16 + i * 104
-    if (m) {
-      a +=
-        at(15, y, tower(i), 0.54) +
-        txt(125, y + 38, label, 24, white, 'start', sans, regular) +
-        txt(125, y + 72, tags[i].join(' · '), 17, sub)
-      if (i < 4) a += wire('M18 ' + (y + 101) + 'h424', rim)
-    } else {
-      if (i < 4) a += signal('M' + (x + 61) + ' 128h92')
-      a +=
-        at(x - 76, 6, tower(i), 0.95) +
-        txt(x, 212, label, 21, gold, 'middle', sans, regular) +
-        tags[i].map((text, j) => txt(x, 248 + j * 25, text, 17, sub, 'middle', mono)).join('')
-    }
-  })
-  save('stack', m, w, h, 'Tools arranged by the work they do', a)
+  const art = stacks
+    .map(([name], i) => {
+      const x = 108 + i * 216
+      const icon =
+        `<rect x="-29" y="-29" width="58" height="58" rx="15" fill="#2b1c11" stroke="#805432" stroke-width="1.45"/>` +
+        stackIcon(i)
+      if (m) {
+        const y = 47 + i * 82
+        return (
+          (i ? wire('M25 ' + (y - 41) + 'h410', rim) : '') +
+          at(47, y, icon, 0.93) +
+          txt(98, y - 5, name, 22, gold) +
+          txt(98, y + 22, tags[i].join(' · '), 19, white)
+        )
+      }
+      return (
+        (i < 4 ? signal(`M${x + 45} 52h126`) : '') +
+        at(x, 52, icon) +
+        txt(x, 119, name, 23, gold, 'middle', sans, regular) +
+        tags[i].map((text, j) => txt(x, 155 + j * 28, text, 19, white, 'middle', mono)).join('')
+      )
+    })
+    .join('')
+  save('stack', m, m ? 460 : 1080, m ? 424 : 209, 'Tools grouped by their role in the system', art)
 }
 function results(m) {
   const w = m ? 460 : 1080,
@@ -220,28 +255,29 @@ function results(m) {
   )
 }
 function timeline(m) {
-  let art = ''
-  const line = m ? 'M57 60v222' : 'M180 62H900'
-  art += wire(line, rim, 2.2) + signal(line)
-  career.forEach(([name, field], i) => {
-    const x = m ? 57 : 180 + i * 360,
-      y = m ? 60 + i * 111 : 62
+  const line = m ? 'M47 49V227' : 'M180 53H900'
+  let art = wire(line, rim, 2.2) + signal(line)
+  career.forEach(([name, , , role], i) => {
+    const x = m ? 47 : 180 + i * 360,
+      y = m ? 49 + i * 89 : 53
+    const label = role.replace('Full-Stack Mobile App Developer', 'Mobile App Developer')
     art +=
-      at(x, y, jobIcon(i)) +
-      txt(m ? 109 : x, m ? y - 3 : 132, name, m ? 23 : 25, white, m ? 'start' : 'middle', sans, regular) +
-      txt(m ? 109 : x, m ? y + 27 : 167, field, m ? 18 : 19, gold, m ? 'start' : 'middle')
+      at(x, y, jobIcon(i), 0.91) +
+      txt(m ? 100 : x, m ? y - 3 : 112, name, m ? 23 : 25, white, m ? 'start' : 'middle', sans, regular) +
+      txt(m ? 100 : x, m ? y + 26 : 145, label, 21, gold, m ? 'start' : 'middle')
   })
   save(
     'career',
     m,
     m ? 460 : 1080,
-    m ? 342 : 203,
+    m ? 278 : 173,
     'My progression from mobile development to distributed systems',
     art,
   )
 }
 for (const small of [false, true]) {
   hero(small)
+  highlights(small)
   stories.forEach((_, i) => sample(small, i))
   room(small)
   results(small)

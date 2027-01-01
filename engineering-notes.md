@@ -14,8 +14,8 @@ A site loses its controller. A laptop keeps its VPN tunnel after an employee los
 
 <p>
   <picture>
-    <source media="(max-width: 740px) and (prefers-color-scheme: dark)" srcset="assets/architecture/cloud-phone-dark.svg">
-    <source media="(max-width: 740px)" srcset="assets/architecture/cloud-phone-light.svg">
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/cloud-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/cloud-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/cloud-dark.svg">
     <img src="assets/architecture/cloud-light.svg" width="100%" alt="Proposed private cloud. A controller reconciles five site layers with Git, asks for approval before widening access and checks drift after reconnection. Timed grants expire locally.">
   </picture>
@@ -35,8 +35,8 @@ I’d store the approved configuration in Git. Each layer would expose two small
 
 <p>
   <picture>
-    <source media="(max-width: 740px) and (prefers-color-scheme: dark)" srcset="assets/architecture/access-phone-dark.svg">
-    <source media="(max-width: 740px)" srcset="assets/architecture/access-phone-light.svg">
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/access-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/access-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/access-dark.svg">
     <img src="assets/architecture/access-light.svg" width="100%" alt="The IPsec gateway permits DNS over TCP and UDP and the ERP listener on TCP 443. The file server and direct ERP origin stay outside the grant.">
   </picture>
@@ -60,8 +60,8 @@ A site test still needs to correlate Linux XFRM state, the exact firewall acknow
 
 <p>
   <picture>
-    <source media="(max-width: 740px) and (prefers-color-scheme: dark)" srcset="assets/architecture/sync-phone-dark.svg">
-    <source media="(max-width: 740px)" srcset="assets/architecture/sync-phone-light.svg">
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/sync-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/sync-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/sync-dark.svg">
     <img src="assets/architecture/sync-light.svg" width="100%" alt="A PostgreSQL transaction records the update and outbox entry. The player can recover over HTTPS if a WebSocket notification goes missing and use a verified media backup if live video drops.">
   </picture>
@@ -83,8 +83,8 @@ The Windows retest recorded 1,834 healthy samples and 348 successful renewals ov
 
 <p>
   <picture>
-    <source media="(max-width: 740px) and (prefers-color-scheme: dark)" srcset="assets/architecture/signatures-phone-dark.svg">
-    <source media="(max-width: 740px)" srcset="assets/architecture/signatures-phone-light.svg">
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/signatures-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/signatures-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/signatures-dark.svg">
     <img src="assets/architecture/signatures-light.svg" width="100%" alt="The strict verifier requires both Ed25519 and ML-DSA-65 signatures on the same assertion, checks bindings and expiry, and rejects a missing signature. The envelope grows from 1,156 to 7,700 bytes.">
   </picture>
@@ -110,8 +110,8 @@ The example follows `receipt` → `addItem` → `validateUnits` → `limits.json
 
 <p>
   <picture>
-    <source media="(max-width: 740px) and (prefers-color-scheme: dark)" srcset="assets/architecture/review-phone-dark.svg">
-    <source media="(max-width: 740px)" srcset="assets/architecture/review-phone-light.svg">
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/review-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/review-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/review-dark.svg">
     <img src="assets/architecture/review-light.svg" width="100%" alt="Local skills support tracing, review and verification. In the proposed workflow an independent verifier checks a patch against protected rules before a human decides.">
   </picture>
@@ -129,8 +129,8 @@ I want a reviewer to be able to reproduce a failure, identify the policy owner a
 
 <p>
   <picture>
-    <source media="(max-width: 740px) and (prefers-color-scheme: dark)" srcset="assets/architecture/gates-phone-dark.svg">
-    <source media="(max-width: 740px)" srcset="assets/architecture/gates-phone-light.svg">
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/gates-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/gates-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/gates-dark.svg">
     <img src="assets/architecture/gates-light.svg" width="100%" alt="Seven review questions cover missing updates, trust boundaries, duplicate commands, live probes, equivalent query results, signature requirements and the tests still needed.">
   </picture>

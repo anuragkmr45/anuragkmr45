@@ -1,92 +1,147 @@
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/intro-phone.svg">
-  <img width="100%" src="assets/showcase/intro.svg" alt="Anurag Kumar, Software Engineer at Hexmon Technology in Hyderabad. Private cloud design covering hardware, compute, orchestration, identity and application access. Open my portfolio.">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/intro-phone.svg">
+  <img width="100%" src="assets/showcase/intro.svg" alt="Anurag Kumar, Software Engineer at Hexmon Technology in Hyderabad, India. Private cloud, network security and post-quantum cryptography. Open my portfolio.">
 </picture></a>
 </p>
 
 <p align="center">
-  <a href="https://anuragkmr45.github.io/anuragkmr45/"><strong>Interactive portfolio ↗</strong></a> &nbsp;·&nbsp;
-  <a href="./engineering-notes.md">Engineering notes</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/anuragkmr45/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://anuragkmr45.github.io/anuragkmr45/"><strong>Portfolio</strong></a> ·
+  <a href="./engineering-notes.md">Notes</a> ·
+  <a href="https://www.linkedin.com/in/anuragkmr45/">LinkedIn</a> ·
   <a href="mailto:anurag45kmr@gmail.com">Email</a>
 </p>
 
-I build distributed systems for private networks at **Hexmon Technology**. My work spans on-site deployment, secure application access and media delivery. The [five-layer cloud](./engineering-notes.md#private-cloud) is my design for bringing those pieces together.
+I build and deploy **distributed systems for private networks** using Go and TypeScript. My video players switch to a verified backup when a WebRTC stream drops. My gateways can block access to one app while the VPN stays connected.
 
-## Systems in action
+<p>
+<a href="https://anuragkmr45.github.io/anuragkmr45/#test-playback"><picture>
+  <source media="(max-width: 1023px)" srcset="assets/showcase/highlights-phone.svg">
+  <img width="100%" src="assets/showcase/highlights.svg" alt="Local tests. One Windows player completed 348 of 348 renewals. Policy preparation for 900 permissions took 9.116 ms at p95. The strict verifier rejected 11 of 11 invalid grants. Open the benchmarks.">
+</picture></a>
+</p>
 
-Select an illustration to run its simulation.
+<details>
+<summary><strong>Eight tests and source data</strong></summary>
+
+<p>
+<a href="https://anuragkmr45.github.io/anuragkmr45/#benchmarks"><picture>
+  <source media="(max-width: 1023px)" srcset="assets/showcase/measurements-phone.svg">
+  <img width="100%" src="assets/showcase/measurements.svg" alt="Compare encoding time, policy preparation, rejected grants, signature size, live authorization, SQLite lookup, TLS replies and recovery after restarts.">
+</picture></a>
+</p>
+
+- [Live playback](https://github.com/anuragkmr45/DARSHAN-SIGNAGE/blob/release-02/README.md#engineering-results) · One Windows player completed **348 of 348 authorization renewals** in a 15 min 29.5 s retest. Earlier renewal failures remain unexplained.
+- [VPN policy preparation](https://github.com/anuragkmr45/secure-transmission/blob/main/docs/portfolio/measurements.json) · Signing, verifying and compiling 900 permissions into 1,800 firewall permits took **9.116 ms at p95** across 100 local runs on an Apple M4. This excludes tunnel setup and kernel installation.
+- [Post-quantum signatures](https://github.com/anuragkmr45/secure-transmission/blob/main/docs/CASE_STUDY.md#signature-migration-cost-in-bytes) · The strict verifier rejected **11 of 11 invalid grants**, including changed bindings, missing signatures, expiry and legacy inputs.
+- [Signature overhead](https://github.com/anuragkmr45/secure-transmission/blob/main/docs/portfolio/measurements.json) · Adding ML-DSA-65 alongside Ed25519 increased the serialized assertion from 1,156 to 7,700 bytes.
+- [FFmpeg encoding](https://github.com/anuragkmr45/DARSHAN-SIGNAGE/blob/release-02/README.md#encoding-trade-offs) · On one 1080p motion clip, Medium took 2.10 s versus 6.79 s for High. High remains the default.
+- [SQLite lookup](https://github.com/anuragkmr45/sightline/blob/main/docs/benchmarks/README.md#timeline-lookup) · On 20,000 synthetic records, the existing index returned the same 20 IDs as a forced scan. Median lookup time fell from 1,136.7 to 30.3 µs.
+- [Mutual TLS](https://github.com/anuragkmr45/LinkPulse/blob/master/docs/measurements.md#established-round-trips) · A C++17 client and Java 21 service exchanged 64-byte requests on established TLS 1.3 connections. On loopback, 297 of 300 replies arrived in under 2 ms.
+- [Restart recovery](https://github.com/anuragkmr45/LinkPulse/blob/master/docs/measurements.md#recovery-after-a-restart) · After 30 of 30 local service restarts, the client reconnected. The [median time from detection to the first verified reply](https://github.com/anuragkmr45/LinkPulse/blob/master/docs/measurements.md#reading-the-timeline) was 1,062 ms.
+
+</details>
+
+## Try the simulations
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#streaming"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/streaming-phone.svg">
-  <img width="100%" src="assets/showcase/streaming.svg" alt="DARSHAN · Drop a LiveKit WebRTC stream and watch the Electron player switch to a verified backup in its 10 GiB cache.">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/streaming-phone.svg">
+  <img width="100%" src="assets/showcase/streaming.svg" alt="Drop a LiveKit WebRTC stream and watch the Electron player switch to a verified local backup.">
 </picture></a>
 </p>
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#access"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/access-phone.svg">
-  <img width="100%" src="assets/showcase/access.svg" alt="Secure Transmission · Revoke access to ERP while the IPsec VPN remains connected. Linux nftables blocks the route to Envoy.">
-</picture></a>
-</p>
-
-<p>
-<a href="https://anuragkmr45.github.io/anuragkmr45/#signatures"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/signatures-phone.svg">
-  <img width="100%" src="assets/showcase/signatures.svg" alt="Post-quantum signatures · Remove either Ed25519 or ML-DSA-65 and see the strict assertion verifier reject the grant.">
-</picture></a>
-</p>
-
-<p>
-<a href="https://anuragkmr45.github.io/anuragkmr45/#agents"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/agents-phone.svg">
-  <img width="100%" src="assets/showcase/agents.svg" alt="Coding agents · Trace a bug with Sobiv and review an invoice patch against six cases from the proposed Fixcerta workflow.">
-</picture></a>
-</p>
-
-[Playback](https://github.com/anuragkmr45/DARSHAN-SIGNAGE/tree/release-02) · [Zero Trust](https://github.com/anuragkmr45/secure-transmission) · [Signature tests](./engineering-notes.md#post-quantum-signatures) · [Agent skills](https://github.com/anuragkmr45/Sobiv) · [Invoice review](https://github.com/anuragkmr45/Fixcerta/blob/master/docs/invoice-review.md) · [Review checklist](./engineering-notes.md#code-review)
-
-## Inside the stack
-
-<p>
-<a href="https://anuragkmr45.github.io/anuragkmr45/#stack"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/stack-phone.svg">
-  <img width="100%" src="assets/showcase/stack.svg" alt="Explore my tools by role. TypeScript, React and Next.js for apps. Go, Fastify, Python and WebRTC for services. PostgreSQL, Valkey and MinIO for data. Linux, Docker, Envoy and IPsec for infrastructure. Prometheus, Grafana and OpenTelemetry for monitoring.">
-</picture></a>
-</p>
-
-## Measured locally
-
-<p>
-<a href="https://anuragkmr45.github.io/anuragkmr45/#benchmarks"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/measurements-phone.svg">
-  <img width="100%" src="assets/showcase/measurements.svg" alt="Open eight local experiments. FFmpeg took 69% less time on one clip. Policy preparation took 9.116 ms at p95. The verifier rejected 11 invalid grants. The dual assertion was 7,700 bytes. All 348 playback renewals succeeded. SQLite lookup took 30.3 microseconds with the existing index. 297 of 300 local replies arrived under two milliseconds. The probe recovered from 30 service restarts.">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/access-phone.svg">
+  <img width="100%" src="assets/showcase/access.svg" alt="Revoke access to the ERP application. The IPsec VPN stays connected while nftables blocks the application route.">
 </picture></a>
 </p>
 
 <details>
-<summary><strong>Test conditions and original data</strong></summary>
-
-- [FFmpeg](https://github.com/anuragkmr45/DARSHAN-SIGNAGE/blob/release-02/README.md#encoding-trade-offs) · On one 1080p motion clip, Medium took 2.10 s versus 6.79 s for High. High remains the default.
-- [Policy preparation](https://github.com/anuragkmr45/secure-transmission/blob/main/docs/portfolio/measurements.json) · 300 synthetic tunnel addresses, 900 permissions and 1,800 directional permits. Excludes tunnel setup and kernel installation.
-- [Strict verification](https://github.com/anuragkmr45/secure-transmission/blob/main/docs/CASE_STUDY.md#signature-migration-cost-in-bytes) · Changed bindings, missing signatures, expiry and legacy inputs all failed the strict policy.
-- [Signature overhead](https://github.com/anuragkmr45/secure-transmission/blob/main/docs/portfolio/measurements.json) · Complete serialized assertions grew from 1,156 to 7,700 bytes.
-- [Live playback](https://github.com/anuragkmr45/DARSHAN-SIGNAGE/blob/release-02/README.md#engineering-results) · 15 min 29.5 s on one Windows player with 348 renewals and zero timeouts in the retest.
-- [SQLite lookup](https://github.com/anuragkmr45/sightline/blob/main/docs/benchmarks/README.md#timeline-lookup) · The existing index and forced scan returned the same 20 IDs from 20,000 synthetic records.
-- [Mutual TLS](https://github.com/anuragkmr45/LinkPulse/blob/master/docs/measurements.md#established-round-trips) · A C++17 client exchanged 64-byte requests with a Java 21 service over established TLS 1.3 connections on loopback.
-- [Recovery](https://github.com/anuragkmr45/LinkPulse/blob/master/docs/measurements.md#recovery-after-a-restart) · 30 service restarts on loopback. The [median time from detection to the first verified reply](https://github.com/anuragkmr45/LinkPulse/blob/master/docs/measurements.md#reading-the-timeline) was 1,062 ms.
-
-</details>
-
-## Experience
+<summary><strong>PQC and coding agent demos</strong></summary>
 
 <p>
-<a href="https://anuragkmr45.github.io/anuragkmr45/#experience"><picture>
-  <source media="(max-width: 740px)" srcset="assets/showcase/career-phone.svg">
-  <img width="100%" src="assets/showcase/career.svg" alt="UDBHA, Full-Stack Mobile App Developer. CARS24, Software Developer Intern. Hexmon Technology, Software Engineer working on distributed systems and forward deployment.">
+<a href="https://anuragkmr45.github.io/anuragkmr45/#signatures"><picture>
+  <source media="(max-width: 1023px)" srcset="assets/showcase/signatures-phone.svg">
+  <img width="100%" src="assets/showcase/signatures.svg" alt="Remove either Ed25519 or ML-DSA-65 and see the verifier reject the grant.">
 </picture></a>
 </p>
 
-[Explore my experience](https://anuragkmr45.github.io/anuragkmr45/#experience) · [Discuss a project](mailto:anurag45kmr@gmail.com)
+**Post-quantum cryptography (PQC).** I tested a policy that requires both Ed25519 and ML-DSA-65 signatures on the same access grant. [Read the signature tests](./engineering-notes.md#post-quantum-signatures).
+
+<p>
+<a href="https://anuragkmr45.github.io/anuragkmr45/#agents"><picture>
+  <source media="(max-width: 1023px)" srcset="assets/showcase/agents-phone.svg">
+  <img width="100%" src="assets/showcase/agents.svg" alt="Review an invoice patch against six billing cases in a coding agent design exercise.">
+</picture></a>
+</p>
+
+**Agentic AI and code review.** I wrote [seven coding agent skills](https://github.com/anuragkmr45/Sobiv) for tracing bugs and verifying fixes. In this [invoice review design](https://github.com/anuragkmr45/Fixcerta/blob/master/docs/invoice-review.md), a proposed fix blocks cross-company access but also locks out two authorized roles.
+
+</details>
+
+<details>
+<summary><strong>Architecture diagrams and notes</strong></summary>
+
+### Private cloud design
+
+I’m designing a self-hosted platform for sites that operate without public internet access. Each layer would keep its approved configuration during an outage and let temporary grants expire on schedule. [See the design and implementation status](./engineering-notes.md#private-cloud).
+
+<p>
+  <picture>
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/cloud-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/cloud-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/cloud-dark.svg">
+    <img src="assets/architecture/cloud-light.svg" width="100%" alt="Proposed private cloud. A controller reconciles five site layers with Git, asks for approval before widening access and checks drift after reconnection. Timed grants expire locally.">
+  </picture>
+</p>
+
+### Live video and schedule recovery
+
+I use a PostgreSQL transactional outbox to keep schedule updates and notifications consistent. Valkey and WebSockets deliver changes. After a missed notification, the player retrieves the current schedule over HTTPS. [Explore the playback architecture](./engineering-notes.md#darshan) · [View the code](https://github.com/anuragkmr45/DARSHAN-SIGNAGE/tree/release-02)
+
+<p>
+  <picture>
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/sync-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/sync-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/sync-dark.svg">
+    <img src="assets/architecture/sync-light.svg" width="100%" alt="A PostgreSQL transaction records the update and outbox entry. The player can recover over HTTPS if a WebSocket notification goes missing and use a verified media backup if live video drops.">
+  </picture>
+</p>
+
+### Network security and Zero Trust access
+
+I integrated strongSwan, Linux nftables and Envoy to limit an IPsec tunnel to approved applications. The broker checks DNS and gateway evidence before granting access. [Explore the access policy](./engineering-notes.md#secure-transmission) · [View the code](https://github.com/anuragkmr45/secure-transmission)
+
+<p>
+  <picture>
+    <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/architecture/access-phone-dark.svg">
+    <source media="(max-width: 1023px)" srcset="assets/architecture/access-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/access-dark.svg">
+    <img src="assets/architecture/access-light.svg" width="100%" alt="The IPsec gateway permits DNS over TCP and UDP and the ERP listener on TCP 443. The file server and direct ERP origin stay outside the grant.">
+  </picture>
+</p>
+
+</details>
+
+## Tools and experience
+
+<p>
+<a href="https://anuragkmr45.github.io/anuragkmr45/#stack"><picture>
+  <source media="(max-width: 1023px)" srcset="assets/showcase/stack-phone.svg">
+  <img width="100%" src="assets/showcase/stack.svg" alt="Explore my stack. TypeScript, React and Next.js for applications. Go, Fastify, Python and WebRTC for services. PostgreSQL, Valkey and MinIO for data. Linux, Docker, Envoy and IPsec for infrastructure. Prometheus, Grafana and OpenTelemetry for observability.">
+</picture></a>
+</p>
+
+<p>
+<a href="https://anuragkmr45.github.io/anuragkmr45/#experience"><picture>
+  <source media="(max-width: 1023px)" srcset="assets/showcase/career-phone.svg">
+  <img width="100%" src="assets/showcase/career.svg" alt="UDBHA, Mobile App Developer. CARS24, Software Developer. Hexmon Technology, Software Engineer. Open the experience timeline.">
+</picture></a>
+</p>
+
+<p align="center">
+  <a href="https://anuragkmr45.github.io/anuragkmr45/#experience">Experience</a> ·
+  <a href="mailto:anurag45kmr@gmail.com"><strong>Discuss a project</strong></a>
+</p>

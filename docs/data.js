@@ -246,9 +246,9 @@ const career = [
   ],
   [
     'CARS24',
-    'Web applications',
-    'I built customer and CRM workflows with React and Next.js, and worked on dealer chat, wallet and notifications.',
-    'Software Developer Intern',
+    'Software development',
+    'During my internship, I built customer and CRM workflows and worked on dealer chat, wallet features and notifications.',
+    'Software Developer',
   ],
   [
     'Hexmon Technology',

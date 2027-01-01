@@ -103,7 +103,7 @@ function board(id, i) {
   ${i === 0 ? `<g opacity=".8" transform="scale(.81)">${pads}</g>${fill('M-54 0L0-23L54 0 0 23Z', '#311d10', '#ffca83', 2)}${fill('M-40 0L0-16L40 0 0 16Z', '#432713', '#da8646')}${at(0, -23, robot, 0.93)}` : repeat(4, (n) => wire('M' + (-93 + n * 50) + ' 14l32 13 18-7 21 8', '#af6532', 1))}
   ${dot(-138, 1, 2)}${dot(138, 1, 2)}${dot(0, 57, 2)}</g>`
 }
-function cloud(id = 'hub', auto = false, small = false) {
+function cloud(id = 'hub', auto = false, small = false, labels = true) {
   let nodes = ''
   for (let i = 4; i >= 0; i--) {
     const y = 100 + 65 * i
@@ -123,12 +123,10 @@ function cloud(id = 'hub', auto = false, small = false) {
   return `<g class="ak-cloud ${auto ? 'cycle' : ''}" style="${palette}">
   ${fx(id)}<style>${motion}
   .ak-plane,.ak-leader,.ak-rail,.ak-built{transition:transform .82s cubic-bezier(.18,.75,.23,1),opacity .48s}
-  .ak-built{opacity:0}.joined .ak-plane{transform:translateY(var(--distance))}
-  .joined .ak-leader,.joined .ak-rail{opacity:0}.joined .ak-built{opacity:1}
-  @media(prefers-reduced-motion:no-preference){.cycle .ak-plane{animation:akbuild 12s cubic-bezier(.45,0,.2,1) infinite}.cycle .ak-leader,.cycle .ak-rail{animation:aklabel 12s infinite}.cycle .ak-built{animation:akbuilt 12s infinite}}
+  .ak-built{opacity:0}
+  @media(prefers-reduced-motion:no-preference){.cycle .ak-plane{animation:akbuild 12s cubic-bezier(.45,0,.2,1) infinite}.cycle .ak-rail{animation:aklabel 12s infinite}}
   @keyframes akbuild{0%,54%,96%,100%{transform:translateY(0)}67%,82%{transform:translateY(var(--distance))}}
   @keyframes aklabel{0%,54%,96%,100%{opacity:1}62%,86%{opacity:0}}
-  @keyframes akbuilt{0%,57%,94%,100%{opacity:0}65%,88%{opacity:1}}
   </style>
   <ellipse cx="214" cy="267" rx="280" ry="266" fill="url(#${id}glow)"/>
   <g transform="translate(202 380)">
@@ -137,14 +135,18 @@ function cloud(id = 'hub', auto = false, small = false) {
    ${foot(id, -155, 68)}${foot(id, 351, 115)}${foot(id, 332, 69)}
   </g>
   <g class="ak-rail">${[58, 202, 346].map((x, i) => wire('M' + x + ' ' + (i === 1 ? 36 : 79) + 'v336', '#f5bc84', 0.8, 'stroke-dasharray="2 7" opacity=".62"')).join('')}</g>
-  ${nodes}${links}
-  <g class="ak-built">
+  ${nodes}${labels ? links : ''}
+  ${
+    labels
+      ? `<g class="ak-built">
   ${txt(200, 96, 'One site', 41, '#ffe6c9', 'middle', 'Fraunces,Georgia,serif')}
   ${txt(200, 128, 'Five independent layers', 17, '#f3b77f', 'middle', mono)}
   ${wire('M353 325h40l16-16h20', '#d9965e', 1.25)}${dot(429, 309, 3)}
   ${txt(430, 303, 'Local policy', small ? 25 : 20)}${txt(430, 330, 'Grants expire', small ? 20 : 15, '#e1af81', 'start', mono)}
   ${txt(430, 353, 'on schedule', small ? 20 : 15, '#e1af81', 'start', mono)}
-  </g></g>`
+  </g>`
+      : ''
+  }</g>`
 }
 
 const mark = (yes = true) =>
@@ -220,8 +222,8 @@ const baseStyle = `
 function route(x1, x2, y, canFail, review) {
   const half = (x2 - x1) / 2 + x1
   return `<g>${wire('M' + x1 + ' ' + y + 'H' + x2, '#7e5838', 1, 'stroke-dasharray="3 4"')}
- <g class="${canFail ? 'crossing' : ''}">${signal('M' + x1 + ' ' + y + 'H' + x2)}
- ${wire(`M${x2 - 7} ${y - 6}l7 6-7 6`, 'var(--cu)', 2)}</g>
+ <g class="${canFail ? 'crossing' : ''}">${signal('M' + x1 + ' ' + y + 'H' + x2, 'var(--route, var(--cu))')}
+ ${wire(`M${x2 - 7} ${y - 6}l7 6-7 6`, 'var(--route, var(--cu))', 2)}</g>
  ${canFail ? `<g class="missing">${dot(half, y, 11, '#432719')}${at(half, y, review ? wire('M-6-3H2Q7-3 6 2Q6 5 2 5M-2-7L-6-3 -2 1', '#ffd4a2', 1.9) : mark(false), 0.8)}</g>` : ''}</g>`
 }
 function scene(i, mobile = false, loop = false, failed = false, missing = 'ML-DSA-65') {
@@ -249,16 +251,16 @@ function scene(i, mobile = false, loop = false, failed = false, missing = 'ML-DS
       mobile ? 18 : 24,
       n === 2
         ? k && i !== 0
-          ? 'var(--stop)'
-          : 'var(--on)'
+          ? 'var(--fault, var(--stop))'
+          : 'var(--success, var(--on))'
         : k && n === item.fault
-          ? 'var(--stop)'
-          : 'var(--text)',
+          ? 'var(--fault, var(--stop))'
+          : 'var(--ink, var(--text))',
       'middle',
       sans,
       'font-weight="500"',
     )}
-   ${txt(0, h - (mobile ? 12 : 16), tech, mobile ? 15.5 : 18, 'var(--dim)', 'middle', mono, 'class="legend"')}</g>`
+   ${txt(0, h - (mobile ? 12 : 16), tech, mobile ? 15.5 : 18, 'var(--caption, var(--dim))', 'middle', mono, 'class="legend"')}</g>`
   }
   return `<g class="frame ${loop ? 'loop' : ''} ${failed ? 'bad' : ''} f${i}" style="${palette};--offset:-${i * 1.4}s">
   ${item.nodes
@@ -371,14 +373,14 @@ function signaturePath(small, missing) {
           const letter = `<g class="envelope"><rect x="-10" y="-7" width="20" height="14" fill="#2c1c10" rx="2" stroke="#ffbc7e" stroke-width="1.4"/>${wire('M-9-6L0 1 9-6', '#ffbc7e', 1.5)}</g>`
           return (
             wire(leftPath, '#946848') +
-            signal(leftPath) +
+            signal(leftPath, 'var(--route, var(--cu))') +
             wire(rightPath, '#604932') +
-            `<g class="crossing">${signal(rightPath)}</g>` +
+            `<g class="crossing">${signal(rightPath, 'var(--route, var(--cu))')}</g>` +
             (small ? '' : at(-148, y, letter, 0.83)) +
             badge
           )
         })
         .join('') +
-      `<g class="crossing">${wire('M' + (finish - mid - 7) + ' -6l7 6-7 6', '#ffbc7e', 1.7)}</g>`,
+      `<g class="crossing">${wire('M' + (finish - mid - 7) + ' -6l7 6-7 6', 'var(--route, #ffbc7e)', 1.7)}</g>`,
   )
 }

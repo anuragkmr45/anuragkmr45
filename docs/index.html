@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anurag Kumar | Software Engineer · Distributed Systems &amp; Network Security</title>
+    <title>Anurag Kumar | Software Engineer in Distributed Systems</title>
     <meta
       name="description"
-      content="Anurag Kumar, software engineer in Hyderabad. Explore private cloud design, Zero Trust VPN access, live video recovery and post-quantum signature tests."
+      content="Anurag Kumar, software engineer in Hyderabad. Try live video failover, Zero Trust VPN and post-quantum signature demos. Explore private cloud design and benchmarks."
     />
     <link rel="canonical" href="https://anuragkmr45.github.io/anuragkmr45/" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
     <meta name="theme-color" content="#100d0a" />
     <meta property="og:title" content="Anurag Kumar · Systems in action" />
     <meta
@@ -18,7 +19,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://anuragkmr45.github.io/anuragkmr45/" />
     <meta property="og:image" content="https://anuragkmr45.github.io/anuragkmr45/systems-in-action.png" />
-    <meta property="og:image:alt" content="Anurag Kumar · Systems in action. Four interactive demos alongside an illustrated stack of servers." />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta
+      property="og:image:alt"
+      content="Anurag Kumar · Systems in action. Four interactive demos alongside an illustrated stack of servers."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -38,10 +44,59 @@
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/fraunces-400-normal.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="fonts/fraunces-400-italic.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="fonts/space-grotesk-400-normal.woff" as="font" type="font/woff" crossorigin />
+    <link rel="modulepreload" href="artwork.js" />
+    <link rel="modulepreload" href="data.js" />
+    <link rel="modulepreload" href="components.js" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="main.js"></script>
+    <noscript
+      ><style>
+        #cloud,
+        #choices,
+        .tech-switch,
+        .demo,
+        #motion,
+        .bench,
+        #racks,
+        #rack-details,
+        .hero .primary,
+        .aside {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
   <body id="top">
+    <div class="sky" aria-hidden="true">
+      <div class="drift"></div>
+      <svg viewBox="0 0 1440 860" preserveAspectRatio="none" width="1440" height="860">
+        <defs>
+          <linearGradient id="spectrum">
+            <stop stop-color="#e07997" stop-opacity="0" />
+            <stop offset=".38" stop-color="#ed8856" stop-opacity=".3" />
+            <stop offset=".65" stop-color="#ffc48e" stop-opacity=".92" />
+            <stop offset="1" stop-color="#6ee4d6" stop-opacity=".2" />
+          </linearGradient>
+          <path id="strand" d="M-80 601 C385 1020 746 438 977 499 S1288 376 1550 72" />
+        </defs>
+        <g fill="none" stroke="url(#spectrum)" stroke-width="1">
+          <use href="#strand" opacity=".65" />
+          <use href="#strand" transform="rotate(2 890 500)" opacity=".5" />
+          <use href="#strand" transform="rotate(4 890 500)" opacity=".36" />
+          <use href="#strand" transform="rotate(6 890 500)" opacity=".25" />
+          <use href="#strand" transform="rotate(8 890 500)" opacity=".16" />
+          <use href="#strand" transform="rotate(10 890 500)" opacity=".12" />
+          <use
+            href="#strand"
+            class="traveller"
+            stroke-dasharray="1 490"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </g>
+      </svg>
+    </div>
     <a class="skip" href="#systems">Skip to the demos</a>
     <header>
       <div class="wrap head">
@@ -70,8 +125,8 @@
           <h1 id="name">Anurag <em>Kumar</em></h1>
           <p class="position">Software Engineer at <strong>Hexmon Technology</strong></p>
           <p class="lead">
-            I build distributed systems for private networks, from video players that recover a lost stream to
-            gateways that know when to cut access.
+            I build distributed systems for private networks. I design video players that recover from lost
+            streams and gateways that control access to individual apps.
           </p>
           <div class="actions">
             <a class="button primary" href="#systems">Try the demos <span aria-hidden="true">↓</span></a>
@@ -87,20 +142,24 @@
               class="cloud-note"
               >Private cloud <span>· design ↗</span></a
             >
+            <label class="spacing">
+              <input
+                id="layers"
+                type="range"
+                min="0"
+                max="100"
+                value="100"
+                aria-controls="stack-art"
+                aria-label="Cloud layer spacing"
+              />
+            </label>
             <button type="button" id="assemble" class="button line" aria-controls="stack-art">
               Assemble layers
             </button>
           </figcaption>
         </figure>
       </section>
-      <noscript
-        ><div class="wrap">
-          Enable JavaScript to try the illustrated simulations. You can also
-          <a href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md"
-            >read the architecture and results on GitHub</a
-          >.
-        </div></noscript
-      >
+
       <section id="systems" class="chapter wrap">
         <div class="chapter-title">
           <h2>Systems <em>in action</em></h2>
@@ -108,14 +167,39 @@
             ><input type="checkbox" id="tech" checked /><span></span>Tech labels</label
           >
         </div>
-        <div id="choices" class="choices" role="group" aria-label="Simulations"></div>
+        <noscript>
+          <p>
+            Read how I handle
+            <a href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md#darshan"
+              >live video recovery</a
+            >,
+            <a
+              href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md#secure-transmission"
+              >per-app VPN access</a
+            >,
+            <a
+              href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md#post-quantum-signatures"
+              >post-quantum signatures</a
+            >
+            and
+            <a href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md#sobiv"
+              >coding agents</a
+            >. Enable JavaScript to run the four simulations.
+          </p>
+        </noscript>
+        <div id="choices" class="choices" role="group" aria-label="Simulations">
+          <button type="button" aria-controls="demo">Live streaming</button>
+          <button type="button" aria-controls="demo">Zero Trust</button>
+          <button type="button" aria-controls="demo">PQC</button>
+          <button type="button" aria-controls="demo">Coding agents</button>
+        </div>
         <div class="demo patterned" id="demo">
           <div class="demo-top">
             <div>
-              <p id="scope" class="eyebrow"></p>
-              <h3 id="scenario"></h3>
+              <p id="scope" class="eyebrow">DARSHAN / Playback simulation</p>
+              <h3 id="scenario">A lecture loses its live feed</h3>
             </div>
-            <button type="button" class="button primary" id="trigger"></button>
+            <button type="button" class="button primary" id="trigger">Drop stream</button>
           </div>
           <div id="scene"></div>
           <div id="steps" hidden></div>
@@ -130,14 +214,34 @@
           <h2>Inside the <em>stack</em></h2>
           <span class="aside">Select a rack to see how I use it</span>
         </div>
+        <noscript
+          ><p>
+            I use Go and TypeScript for services, PostgreSQL for durable state and WebRTC for live video. My
+            network access projects use Linux, strongSwan, nftables and Envoy.
+          </p></noscript
+        >
         <div id="racks" role="group" aria-label="Technology groups"></div>
         <div id="rack-details" aria-live="polite"></div>
       </section>
       <section id="benchmarks" class="chapter wrap">
         <div class="chapter-title">
           <h2>Measured <em>locally</em></h2>
-          <span class="aside">Eight experiments · Source data linked</span>
+          <a
+            class="aside notes-link"
+            href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md#measurement-notes"
+            >How I measured these results ↗</a
+          >
         </div>
+        <noscript
+          ><p>
+            During one Windows retest, the player completed 348 of 348 authorization renewals. In a separate
+            local test, policy preparation for 900 permissions took 9.116 ms at p95.
+            <a
+              href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md#measurement-notes"
+              >Read the measurement notes</a
+            >.
+          </p></noscript
+        >
         <div class="bench">
           <div id="tests" role="group" aria-label="Benchmarks"></div>
           <div class="result" id="result" aria-live="polite"></div>
@@ -147,7 +251,13 @@
         <div class="chapter-title">
           <h2>From mobile apps <em>to infrastructure</em></h2>
         </div>
-        <ol id="journey"></ol>
+        <ol id="journey">
+          <!-- roles:start -->
+          <li><div class="role-icon" aria-hidden="true"></div><div><h3>UDBHA</h3><strong>Full-Stack Mobile App Developer</strong><p>I built reusable React Native components and integrated Redux, Firebase and in-app encryption.</p></div></li>
+          <li><div class="role-icon" aria-hidden="true"></div><div><h3>CARS24</h3><strong>Software Developer</strong><p>During my internship, I built customer and CRM workflows and worked on dealer chat, wallet features and notifications.</p></div></li>
+          <li><div class="role-icon" aria-hidden="true"></div><div><h3>Hexmon Technology</h3><strong>Software Engineer</strong><p>I work on private networks, application access, media delivery and on-site deployments.</p></div></li>
+          <!-- roles:end -->
+        </ol>
       </section>
     </main>
     <footer id="contact">
@@ -158,6 +268,9 @@
           <a class="mail" href="mailto:anurag45kmr@gmail.com">anurag45kmr@gmail.com ↗</a>
         </div>
         <div class="links">
+          <a href="https://github.com/anuragkmr45/anuragkmr45/blob/main/engineering-notes.md"
+            >Engineering notes ↗</a
+          >
           <a href="https://www.linkedin.com/in/anuragkmr45/">LinkedIn ↗</a
           ><a href="https://github.com/anuragkmr45">GitHub ↗</a><a href="#top">Back to top ↑</a>
         </div>

@@ -19,10 +19,34 @@ import { career, measurements, stacks, stories } from '../docs/data.js'
 
 const dir = 'assets/showcase/'
 mkdirSync(dir, { recursive: true })
-const gold = '#ffc289',
-  white = '#f8eddf',
-  sub = '#d3bfa8',
-  rim = '#5f402b'
+const themes = {
+  dark: {
+    ink: '#f8eddf',
+    accent: '#ffc289',
+    caption: '#d3bfa8',
+    divider: '#96724e',
+    success: '#a9d7b6',
+    fault: '#ffa47c',
+    track: '#57422e',
+    compare: '#d99562',
+    route: '#ffb475',
+  },
+  light: {
+    ink: '#291b12',
+    accent: '#8b451b',
+    caption: '#5d4a3d',
+    divider: '#b59475',
+    success: '#176448',
+    fault: '#962b17',
+    track: '#e6dbd0',
+    compare: '#b86534',
+    route: '#8b451b',
+  },
+}
+const gold = 'var(--accent)',
+  white = 'var(--ink)',
+  sub = 'var(--caption)',
+  rim = 'var(--divider)'
 const serif = 'Fraunces,Georgia,serif'
 const regular = 'font-weight="500"'
 function font(name, file, opts) {
@@ -48,15 +72,20 @@ const heading = (x, y, t, size, italic = false, anchor = 'start') =>
     'letter-spacing="-.05em" ' + (italic ? 'font-style="italic"' : ''),
   )
 function save(name, m, w, h, title, art, css = '', serifFace = false) {
-  const background = `<defs><pattern id="dotmesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#eeaf7e" opacity=".14"/></pattern>
-  <linearGradient id="bg" x2=".91" y2="1"><stop stop-color="#0e0b09"/><stop offset="1" stop-color="#1d150f"/></linearGradient></defs>
-  <rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#dotmesh)"/>`
-  const svg = shape(w, h, background + art, title, typography + (serifFace ? display : '') + css)
-  writeFileSync(dir + name + (m ? '-phone' : '') + '.svg', svg + '\n')
+  // Only the artwork is painted. The canvas inherits the actual GitHub page surface.
+  for (const [tone, colours] of Object.entries(themes)) {
+    const vars = Object.entries(colours)
+      .map(([k, v]) => `--${k}:${v}`)
+      .join(';')
+    const skin = `:root{${vars}}.ak-signal{opacity:.88}${tone === 'light' ? '.ak-cloud ellipse{opacity:.52}' : ''}`
+    const svg = shape(w, h, art, title, typography + (serifFace ? display : '') + skin + css)
+    const path = dir + name + (m ? '-phone' : '') + (tone === 'light' ? '-light' : '') + '.svg'
+    writeFileSync(path, svg + '\n')
+  }
 }
 const arrow = (x, y) => wire('M' + x + ' ' + y + 'l12 -12m-11 0h11v11', gold, 2.3)
 function hero(m) {
-  const stack = cloud('mast', true, true)
+  const stack = cloud('mast', true, true, false)
   const art = m
     ? cap(22, 36, 'HYDERABAD, INDIA', 16) +
       heading(18, 101, 'Anurag', 56) +
@@ -89,7 +118,7 @@ function hero(m) {
     m ? 316 : 320,
     'Anurag Kumar · Software Engineer at Hexmon Technology · Private cloud design',
     art,
-    '.ak-cloud .ak-leader,.ak-cloud .ak-built{display:none}',
+    '',
     true,
   )
 }
@@ -176,7 +205,7 @@ function room(m) {
         )
       }
       return (
-        (i < 4 ? signal(`M${x + 45} 52h126`) : '') +
+        (i < 4 ? signal(`M${x + 45} 52h126`, gold) : '') +
         at(x, 52, icon) +
         txt(x, 119, name, 23, gold, 'middle', sans, regular) +
         tags[i].map((text, j) => txt(x, 155 + j * 28, text, 19, white, 'middle', mono)).join('')
@@ -229,14 +258,17 @@ function results(m) {
       a += repeat(parts, (k) => {
         const px = pad + k * spacing
         const f = Math.min(1, Math.max(0, (n / t) * parts - k))
-        return `<rect x="${px}" y="99" width="${spacing * 0.78}" height="13" rx="1.3" fill="#735037"/><rect class="grow" x="${px}" y="99" width="${spacing * 0.78 * f}" height="13" rx="1.3" fill="#abd7ba"/>`
+        return `<rect x="${px}" y="99" width="${spacing * 0.78}" height="13" rx="1.3" fill="var(--track)"/><rect class="grow" x="${px}" y="99" width="${spacing * 0.78 * f}" height="13" rx="1.3" fill="var(--success)"/>`
       })
     } else {
       const max = Math.max(...d.rows.map((r) => r[1]))
       a += d.rows
         .map(
-          (r, j) => `<rect x="${pad}" y="${91 + j * 15}" rx="2" width="${width}" height="8" fill="#3d2d21"/>
-          <rect class="grow" x="${pad}" y="${91 + j * 15}" rx="2" width="${(width * r[1]) / max}" height="8" fill="${j ? '#ffc289' : '#bd8662'}"/>`,
+          (
+            r,
+            j,
+          ) => `<rect x="${pad}" y="${91 + j * 15}" rx="2" width="${width}" height="8" fill="var(--track)"/>
+          <rect class="grow" x="${pad}" y="${91 + j * 15}" rx="2" width="${(width * r[1]) / max}" height="8" fill="${j ? gold : 'var(--compare)'}"/>`,
         )
         .join('')
     }
@@ -256,7 +288,7 @@ function results(m) {
 }
 function timeline(m) {
   const line = m ? 'M47 49V227' : 'M180 53H900'
-  let art = wire(line, rim, 2.2) + signal(line)
+  let art = wire(line, rim, 2.2) + signal(line, gold)
   career.forEach(([name, , , role], i) => {
     const x = m ? 47 : 180 + i * 360,
       y = m ? 49 + i * 89 : 53
@@ -283,3 +315,20 @@ for (const small of [false, true]) {
   results(small)
   timeline(small)
 }
+
+// Keep the full work history readable before JavaScript loads, using the same data as the README.
+const encode = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const roles = career
+  .map(
+    ([org, , line, role]) =>
+      `          <li><div class="role-icon" aria-hidden="true"></div><div><h3>${encode(org)}</h3><strong>${encode(role)}</strong><p>${encode(line)}</p></div></li>`,
+  )
+  .join('\n')
+const index = readFileSync('docs/index.html', 'utf8')
+writeFileSync(
+  'docs/index.html',
+  index.replace(
+    /<!-- roles:start -->[\s\S]*?<!-- roles:end -->/,
+    `<!-- roles:start -->\n${roles}\n          <!-- roles:end -->`,
+  ),
+)

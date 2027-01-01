@@ -1,7 +1,9 @@
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/intro-phone.svg">
-  <img width="100%" src="assets/showcase/intro.svg" alt="Anurag Kumar, Software Engineer at Hexmon Technology in Hyderabad, India. Private cloud, network security and post-quantum cryptography. Open my portfolio.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/intro-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/intro-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/intro.svg">
+  <img width="100%" src="assets/showcase/intro-light.svg" alt="Anurag Kumar, Software Engineer at Hexmon Technology in Hyderabad, India. Private cloud, network security and post-quantum cryptography. Open my portfolio.">
 </picture></a>
 </p>
 
@@ -16,8 +18,10 @@ I build and deploy **distributed systems for private networks** using Go and Typ
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#test-playback"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/highlights-phone.svg">
-  <img width="100%" src="assets/showcase/highlights.svg" alt="Local tests. One Windows player completed 348 of 348 renewals. Policy preparation for 900 permissions took 9.116 ms at p95. The strict verifier rejected 11 of 11 invalid grants. Open the benchmarks.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/highlights-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/highlights-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/highlights.svg">
+  <img width="100%" src="assets/showcase/highlights-light.svg" alt="Local tests. One Windows player completed 348 of 348 renewals. Policy preparation for 900 permissions took 9.116 ms at p95. The strict verifier rejected 11 of 11 invalid grants. Open the benchmarks.">
 </picture></a>
 </p>
 
@@ -26,8 +30,10 @@ I build and deploy **distributed systems for private networks** using Go and Typ
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#benchmarks"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/measurements-phone.svg">
-  <img width="100%" src="assets/showcase/measurements.svg" alt="Compare encoding time, policy preparation, rejected grants, signature size, live authorization, SQLite lookup, TLS replies and recovery after restarts.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/measurements-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/measurements-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/measurements.svg">
+  <img width="100%" src="assets/showcase/measurements-light.svg" alt="Compare encoding time, policy preparation, rejected grants, signature size, live authorization, SQLite lookup, TLS replies and recovery after restarts.">
 </picture></a>
 </p>
 
@@ -46,15 +52,19 @@ I build and deploy **distributed systems for private networks** using Go and Typ
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#streaming"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/streaming-phone.svg">
-  <img width="100%" src="assets/showcase/streaming.svg" alt="Drop a LiveKit WebRTC stream and watch the Electron player switch to a verified local backup.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/streaming-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/streaming-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/streaming.svg">
+  <img width="100%" src="assets/showcase/streaming-light.svg" alt="Drop a LiveKit WebRTC stream and watch the Electron player switch to a verified local backup.">
 </picture></a>
 </p>
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#access"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/access-phone.svg">
-  <img width="100%" src="assets/showcase/access.svg" alt="Revoke access to the ERP application. The IPsec VPN stays connected while nftables blocks the application route.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/access-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/access-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/access.svg">
+  <img width="100%" src="assets/showcase/access-light.svg" alt="Revoke access to the ERP application. The IPsec VPN stays connected while nftables blocks the application route.">
 </picture></a>
 </p>
 
@@ -63,8 +73,10 @@ I build and deploy **distributed systems for private networks** using Go and Typ
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#signatures"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/signatures-phone.svg">
-  <img width="100%" src="assets/showcase/signatures.svg" alt="Remove either Ed25519 or ML-DSA-65 and see the verifier reject the grant.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/signatures-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/signatures-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/signatures.svg">
+  <img width="100%" src="assets/showcase/signatures-light.svg" alt="Remove either Ed25519 or ML-DSA-65 and see the verifier reject the grant.">
 </picture></a>
 </p>
 
@@ -72,8 +84,10 @@ I build and deploy **distributed systems for private networks** using Go and Typ
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#agents"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/agents-phone.svg">
-  <img width="100%" src="assets/showcase/agents.svg" alt="Review an invoice patch against six billing cases in a coding agent design exercise.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/agents-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/agents-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/agents.svg">
+  <img width="100%" src="assets/showcase/agents-light.svg" alt="Review an invoice patch against six billing cases in a coding agent design exercise.">
 </picture></a>
 </p>
 
@@ -129,15 +143,19 @@ I integrated strongSwan, Linux nftables and Envoy to limit an IPsec tunnel to ap
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#stack"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/stack-phone.svg">
-  <img width="100%" src="assets/showcase/stack.svg" alt="Explore my stack. TypeScript, React and Next.js for applications. Go, Fastify, Python and WebRTC for services. PostgreSQL, Valkey and MinIO for data. Linux, Docker, Envoy and IPsec for infrastructure. Prometheus, Grafana and OpenTelemetry for observability.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/stack-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/stack-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/stack.svg">
+  <img width="100%" src="assets/showcase/stack-light.svg" alt="Explore my stack. TypeScript, React and Next.js for applications. Go, Fastify, Python and WebRTC for services. PostgreSQL, Valkey and MinIO for data. Linux, Docker, Envoy and IPsec for infrastructure. Prometheus, Grafana and OpenTelemetry for observability.">
 </picture></a>
 </p>
 
 <p>
 <a href="https://anuragkmr45.github.io/anuragkmr45/#experience"><picture>
-  <source media="(max-width: 1023px)" srcset="assets/showcase/career-phone.svg">
-  <img width="100%" src="assets/showcase/career.svg" alt="UDBHA, Mobile App Developer. CARS24, Software Developer. Hexmon Technology, Software Engineer. Open the experience timeline.">
+  <source media="(max-width: 1023px) and (prefers-color-scheme: dark)" srcset="assets/showcase/career-phone.svg">
+  <source media="(max-width: 1023px)" srcset="assets/showcase/career-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/career.svg">
+  <img width="100%" src="assets/showcase/career-light.svg" alt="UDBHA, Mobile App Developer. CARS24, Software Developer. Hexmon Technology, Software Engineer. Open the experience timeline.">
 </picture></a>
 </p>
 

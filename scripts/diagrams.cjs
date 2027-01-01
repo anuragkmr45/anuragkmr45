@@ -18,8 +18,8 @@ const faces = {
 const clean = (t) => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const round = (n) => Math.round(n * 100) / 100
 const themes = {
-  dark: ['#0c0805', '#f5ede2', '#d3bfaa', '#e7a369', '#21170f', '#684832', '#392414', '#120e09'],
-  light: ['#f9f4eb', '#26170e', '#654e3c', '#934411', '#fffbf4', '#bfa085', '#f4e2cf', '#f6ecdf'],
+  dark: ['#0c0805', '#f8eddf', '#d3bfa8', '#ffc289', '#251d15', '#9d7959', '#3d2a1b', '#19130f'],
+  light: ['#f9f4eb', '#291b12', '#5d4a3d', '#8b451b', '#fffcf8', '#987453', '#f7e7d5', '#faf1e6'],
 }
 function draw(meta, name, phone, paint) {
   const [bg, ink, muted, cu, card, edge, tint, wash] = themes[name]
@@ -178,8 +178,6 @@ function draw(meta, name, phone, paint) {
       phone ? 10.8 : 12.8,
     )
   }
-  box(0, 0, w, h, bg, 'none', 12)
-  box(0, 0, w, h, 'url(#mesh)', 'none', 12)
   for (const x of [14, w - 14])
     for (const y of [14, h - 14]) {
       line('M' + x + ' ' + (y + (y > h / 2 ? -7 : 7)) + 'V' + y + 'h' + (x > w / 2 ? -7 : 7), cu, 1.05)
@@ -237,10 +235,7 @@ function draw(meta, name, phone, paint) {
     clean(info) +
     '</desc>\n' +
     '<style>@media (prefers-reduced-motion:no-preference){.flow{animation:trace 3.8s linear infinite}}@keyframes trace{to{stroke-dashoffset:-44}}</style>\n' +
-    '<defs><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="' +
-    cu +
-    '" stroke-opacity=".06" stroke-width="1.5" fill="none"/></pattern>\n' +
-    '<marker id="tip" markerWidth="7" markerHeight="7" refX="6.2" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7 1.7 3.5Z" fill="' +
+    '<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6.2" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7 1.7 3.5Z" fill="' +
     cu +
     '"/></marker>\n' +
     [...defs.values()].join('\n') +

@@ -1,11 +1,12 @@
 import { cloud, shape, scene, tower, jobIcon, at, robot } from './artwork.js'
-import { stories, measurements, stacks, career } from './data.js'
+import { stories, measurements, stacks } from './data.js'
 
 const get = (id) => document.getElementById(id)
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 let paused = reduced.matches
 function applyMotion() {
   document.documentElement.classList.toggle('paused', paused)
+  document.documentElement.classList.toggle('allow-motion', !paused && reduced.matches)
   const title = paused ? 'Play motion' : 'Pause motion'
   get('motion').setAttribute('aria-label', title)
   get('motion').title = title
@@ -27,19 +28,48 @@ get('stack-art').innerHTML = shape(
   cloud('hub', false, true),
   'Proposed cloud with five layers, hardware, compute, orchestration, identity and app access.',
 )
-get('assemble').onclick = (e) => {
-  const joined = get('stack-art').classList.toggle('joined')
-  e.currentTarget.textContent = joined ? 'Separate layers' : 'Assemble layers'
-  get('stack-art')
+const spacing = get('layers')
+const drawing = get('stack-art')
+function spread(value, scrub) {
+  const amount = Number(value)
+  const closed = amount < 50
+  spacing.value = String(amount)
+  spacing.setAttribute(
+    'aria-valuetext',
+    amount === 0 ? 'Assembled' : amount === 100 ? 'Fully separated' : `${amount}% separated`,
+  )
+  drawing.classList.toggle('scrubbing', scrub)
+  drawing.style.setProperty('--fold', String(1 - amount / 100))
+  drawing.classList.toggle('assembled', amount <= 20)
+  drawing.classList.toggle('separated', amount >= 80)
+  get('assemble').textContent = closed ? 'Separate layers' : 'Assemble layers'
+  drawing
     .querySelector('svg')
     .setAttribute(
       'aria-label',
-      joined
+      amount <= 20
         ? 'Assembled site. Local policy stays in force and grants expire on schedule.'
-        : 'Hardware, compute, orchestration, identity and app access in five separate layers.',
+        : 'Proposed private cloud with hardware, compute, orchestration, identity and application access layers.',
     )
 }
+spacing.addEventListener('input', () => spread(spacing.value, true))
+get('assemble').onclick = () => spread(Number(spacing.value) < 50 ? 100 : 0, false)
+spread(100, false)
 applyMotion()
+
+// Stop off-screen and background animation work without changing the selected simulation.
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) entry.target.classList.toggle('away', !entry.isIntersecting)
+    },
+    { rootMargin: '65px' },
+  )
+  document.querySelectorAll('.sky, .hero, .chapter, footer').forEach((el) => observer.observe(el))
+}
+document.addEventListener('visibilitychange', () =>
+  document.documentElement.classList.toggle('away', document.hidden),
+)
 
 const simIds = stories.map((d) => d.id)
 const testIds = measurements.map((d) => 'test-' + d.id)
@@ -57,9 +87,9 @@ const icons = [
   'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3M12 14v3',
   'M4 7h16v12H4zM12 3v4M9 12v2M15 12v2M1 12v3M23 12v3',
 ]
-get('choices').innerHTML = stories
-  .map((d, i) => `<button type="button" aria-controls="demo">${icon(icons[i])}${d.tab}</button>`)
-  .join('')
+Array.from(get('choices').children).forEach((button, i) => {
+  button.insertAdjacentHTML('afterbegin', icon(icons[i]))
+})
 function drawScene(enter = false) {
   const s = stories[current],
     failed = scenarios[current],
@@ -81,12 +111,15 @@ function updateScene(enter = false) {
   const d = stories[current],
     failed = scenarios[current]
   press('choices', current)
+  get('demo').dataset.story = d.id
+  get('demo').classList.toggle('changed', failed)
   get('scope').textContent = d.name + '  /  ' + d.scope
   get('scenario').textContent = d.title
   get('trigger').textContent =
     current === 2 ? (failed ? 'Restore ' : 'Remove ') + missing : d.actions[+failed]
   get('decision').textContent = d.caption[+failed]
   get('proof').href = d.link
+  get('proof').setAttribute('aria-label', d.name + ' source material')
   get('notes').href = d.note
   get('notes').textContent = current === 3 ? 'Skill handbook ↗' : 'Notes ↗'
   get('steps').hidden = current < 2
@@ -189,12 +222,9 @@ get('tests')
         history.replaceState(null, '', '#' + testIds[k])
       }),
   )
-get('journey').innerHTML = career
-  .map(
-    ([org, field, line, role], i) => `<li><div>${shape(68, 68, at(34, 34, jobIcon(i)), field)}</div>
- <div><h3>${org}</h3><strong>${role}</strong><p>${line}</p></div></li>`,
-  )
-  .join('')
+document.querySelectorAll('.role-icon').forEach((node, i) => {
+  node.innerHTML = shape(68, 68, at(34, 34, jobIcon(i)))
+})
 get('signoff').innerHTML = shape(68, 72, at(34, 38, robot), 'Pixel robot')
 
 function openLink() {

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 740px)" srcset="assets/profile/cover-mobile.svg?v=f8217dd">
-    <img src="assets/profile/cover.svg?v=f8217dd" width="100%" alt="Anurag Kumar, Software Engineer at Hexmon Technology in Hyderabad, India. Private cloud, network security and post-quantum cryptography.">
+    <source media="(max-width: 740px)" srcset="assets/profile/masthead-mobile.svg">
+    <img src="assets/profile/masthead.svg" width="100%" alt="Anurag Kumar, Software Engineer at Hexmon Technology in Hyderabad, India. Private cloud, network security and post-quantum cryptography.">
   </picture>
 </p>
 
